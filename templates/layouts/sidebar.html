@@ -1,0 +1,39 @@
+{% url 'dashboard' as dashboard_url %}
+{% url 'users' as users_url %}
+{% url 'class' as class_url %}
+{% url 'pengumuman' as announcements_url %}
+
+<div class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+    <i class="bi bi-list"></i>
+</div>
+
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="bi bi-mortarboard"></i>
+        <span>EduLearn</span>
+    </div>
+
+    <div class="sidebar-content">
+
+        <div class="menu-item {% if request.path == '/dashboard/' %}active{% endif %}"
+            onclick="window.location.href='{{ dashboard_url }}'">
+            <i class="bi bi-grid"></i>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item {% if request.path == '/users/' %}active{% endif %}"
+            onclick="window.location.href='{{ users_url }}'">
+            <i class="bi bi-people"></i>
+            <span>Management Akun</span>
+        </div>
+        <div class="menu-item {% if request.path == '/class/' %}active{% endif %}"
+            onclick="window.location.href='{{ class_url }}'">
+            <i class="bi bi-book"></i>
+            <span>Management Kelas</span>
+        </div>
+        <div class="menu-item {% if request.path == '/announcements/' %}active{% endif %}"
+            onclick="window.location.href='{{ announcements_url }}'">
+            <i class="bi bi-megaphone"></i>
+            <span>Pengumuman</span>
+        </div>
+    </div>
+</nav>

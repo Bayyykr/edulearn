@@ -1,0 +1,327 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Dashboard - EduLearn{% endblock %}
+
+{% block content %}
+
+<main class="dashboard-content">
+    <div class="page-title mb-4">
+        <h1>Dashboard</h1>
+        <p>Ringkasan data sistem pembelajaran</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="title-card d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="text-muted mb-2">Total Siswa</h6>
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h2 class="mb-0">{{ total_siswa }}</h2>
+                    <p class="text-muted mb-0 small">Siswa aktif</p>
+                    <p class="text-success mb-0 small">
+                        {% if total_siswa_aktif > 0 %}
+                        {{ total_siswa_aktif }} aktif ({{ persentase_siswa_aktif }}%)
+                        {% else %}
+                        Tidak ada siswa aktif
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="title-card d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="text-muted mb-2">Total Guru</h6>
+                        <i class="bi bi-person-video3"></i>
+                    </div>
+                    <h2 class="mb-0">{{ total_guru }}</h2>
+                    <p class="text-muted mb-0 small">Guru pengajar</p>
+                    <p class="text-success mb-0 small">
+                        {% if total_guru_aktif > 0 %}
+                        {{ total_guru_aktif }} aktif ({{ persentase_guru_aktif }}%)
+                        {% else %}
+                        Tidak ada guru aktif
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="title-card d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="text-muted mb-2">Total Orang Tua</h6>
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h2 class="mb-0">{{ total_orangtua }}</h2>
+                    <p class="text-muted mb-0 small">Akun orang tua</p>
+                    <p class="text-success mb-0 small">
+                        {% if total_orangtua_aktif > 0 %}
+                        {{ total_orangtua_aktif }} aktif ({{ persentase_orangtua_aktif }}%)
+                        {% else %}
+                        Tidak ada orang tua aktif
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="title-card d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="text-muted mb-2">Kelas Aktif</h6>
+                        <i class="bi bi-box-arrow-up-right"></i>
+                    </div>
+                    <h2 class="mb-0">{{ total_kelas }}</h2>
+                    <p class="text-muted mb-0 small">Kelas berjalan</p>
+                    <p class="text-success mb-0 small">
+                        {{ total_kelas_aktif }} kelas aktif
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="title-card">
+                        <h5>Pertumbuhan Pengguna</h5>
+                    </div>
+
+                    <div class="mt-4">
+                        <canvas id="userGrowthChart" style="max-height: 300px;"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="title-card">
+                        <h5>Aktivitas Terbaru</h5>
+                    </div>
+
+                    <div class="mt-4">
+                        {% for aktivitas in aktivitas_terbaru %}
+                        <div
+                            class="card-content d-flex mt-3 justify-content-between align-items-center border-bottom pb-3">
+                            <div class="left-part d-flex align-items-center">
+                                <div class="activity-indicator 
+                                    {% if aktivitas.tipe == 'kelas_baru' %}bg-success
+                                    {% elif aktivitas.tipe == 'siswa_baru' %}bg-primary
+                                    {% elif aktivitas.tipe == 'pengumuman' %}bg-warning
+                                    {% elif aktivitas.tipe == 'guru_baru' %}bg-success
+                                    {% else %}bg-secondary{% endif %}
+                                    rounded-circle me-3" style="width: 10px; height: 10px;"></div>
+                                <div>
+                                    <p class="nama-barang mb-0 fw-semibold">
+                                        {% if aktivitas.tipe == 'kelas_baru' %}Kelas baru ditambahkan
+                                        {% elif aktivitas.tipe == 'siswa_baru' %}Siswa baru terdaftar
+                                        {% elif aktivitas.tipe == 'pengumuman' %}Pengumuman dikirim
+                                        {% elif aktivitas.tipe == 'guru_baru' %}Guru ditambahkan
+                                        {% else %}{{ aktivitas.tipe }}{% endif %}
+                                    </p>
+                                    <p class="detail-stok mb-0 text-muted small">{{ aktivitas.deskripsi }} - {{ aktivitas.waktu|timesince }} yang lalu</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="text-center text-muted py-4">
+                            <p>Tidak ada aktivitas terbaru</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="title-card">
+                        <h5>Distribusi Siswa per Kelas</h5>
+                    </div>
+
+                    <div class="mt-4">
+                        <canvas id="siswaPerKelasChart" style="max-height: 300px;"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="title-card">
+                        <h5>Status Pengguna</h5>
+                    </div>
+
+                    <div class="mt-4">
+                        <canvas id="userStatusChart" style="max-height: 300px;"></canvas>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+<div id="chart-data" data-total-siswa="{{ total_siswa }}" data-total-siswa-aktif="{{ total_siswa_aktif }}"
+    data-total-guru="{{ total_guru }}" data-total-guru-aktif="{{ total_guru_aktif }}"
+    data-total-orangtua="{{ total_orangtua }}" data-total-orangtua-aktif="{{ total_orangtua_aktif }}"
+    data-total-kelas="{{ total_kelas }}" data-total-kelas-aktif="{{ total_kelas_aktif }}"
+    data-distribusi-siswa-labels="{{ distribusi_siswa_per_kelas.labels|join:',' }}"
+    data-distribusi-siswa-data="{{ distribusi_siswa_per_kelas.data|join:',' }}"
+    data-distribusi-siswa-colors="{{ distribusi_siswa_per_kelas.background_colors|join:',' }}" style="display: none;">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartDataElement = document.getElementById('chart-data');
+    const chartData = {
+        totalSiswa: parseInt(chartDataElement.dataset.totalSiswa) || 0,
+        totalSiswaAktif: parseInt(chartDataElement.dataset.totalSiswaAktif) || 0,
+        totalGuru: parseInt(chartDataElement.dataset.totalGuru) || 0,
+        totalGuruAktif: parseInt(chartDataElement.dataset.totalGuruAktif) || 0,
+        totalOrangTua: parseInt(chartDataElement.dataset.totalOrangtua) || 0,
+        totalOrangTuaAktif: parseInt(chartDataElement.dataset.totalOrangtuaAktif) || 0,
+        totalKelas: parseInt(chartDataElement.dataset.totalKelas) || 0,
+        totalKelasAktif: parseInt(chartDataElement.dataset.totalKelasAktif) || 0,
+        distribusiSiswaLabels: chartDataElement.dataset.distribusiSiswaLabels ?
+            chartDataElement.dataset.distribusiSiswaLabels.split(',') : [],
+        distribusiSiswaData: chartDataElement.dataset.distribusiSiswaData ?
+            chartDataElement.dataset.distribusiSiswaData.split(',').map(Number) : [],
+        distribusiSiswaColors: chartDataElement.dataset.distribusiSiswaColors ?
+            chartDataElement.dataset.distribusiSiswaColors.split(',') : []
+    };
+
+    const ctx = document.getElementById('userGrowthChart');
+    if (ctx) {
+        const userGrowthData = {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+            datasets: [{
+                label: 'Total Siswa',
+                data: [12, 19, 15, 22, 18, chartData.totalSiswa],
+                backgroundColor: '#4A90E2',
+                borderRadius: 5,
+            }]
+        };
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: userGrowthData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                }
+            }
+        });
+    }
+
+    const kelasChart = document.getElementById('siswaPerKelasChart');
+    if (kelasChart) {
+        const kelasData = {
+            labels: chartData.distribusiSiswaLabels,
+            datasets: [{
+                label: 'Jumlah Siswa',
+                data: chartData.distribusiSiswaData,
+                backgroundColor: chartData.distribusiSiswaColors.length > 0 ?
+                    chartData.distribusiSiswaColors : [
+                        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'
+                    ],
+                borderWidth: 1
+            }]
+        };
+
+        new Chart(kelasChart, {
+            type: 'doughnut',
+            data: kelasData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+                                return `${label}: ${value} siswa (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const statusChart = document.getElementById('userStatusChart');
+    if (statusChart) {
+        const totalSiswaNonaktif = chartData.totalSiswa - chartData.totalSiswaAktif;
+        const statusData = {
+            labels: ['Aktif', 'Nonaktif'],
+            datasets: [{
+                label: 'Status Siswa',
+                data: [chartData.totalSiswaAktif, totalSiswaNonaktif],
+                backgroundColor: [
+                    '#4CAF50', '#F44336'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        new Chart(statusChart, {
+            type: 'pie',
+            data: statusData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = Math.round((value / total) * 100);
+                                return `${label}: ${value} (${percentage}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+{% endblock %}
