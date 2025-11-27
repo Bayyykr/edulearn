@@ -3,37 +3,45 @@
 {% url 'class' as class_url %}
 {% url 'pengumuman' as announcements_url %}
 
-<div class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
-    <i class="bi bi-list"></i>
-</div>
-
-<nav class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <i class="bi bi-mortarboard"></i>
-        <span>EduLearn</span>
-    </div>
-
-    <div class="sidebar-content">
-
-        <div class="menu-item {% if request.path == '/dashboard/' %}active{% endif %}"
-            onclick="window.location.href='{{ dashboard_url }}'">
-            <i class="bi bi-grid"></i>
-            <span>Dashboard</span>
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <div class="user-profile">
+        <div class="user-image">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ request.user.first_name }}" alt="user">
         </div>
-        <div class="menu-item {% if request.path == '/users/' %}active{% endif %}"
-            onclick="window.location.href='{{ users_url }}'">
-            <i class="bi bi-people"></i>
-            <span>Management Akun</span>
+        <div class="user-name">
+            {{ request.user.first_name }} {{ request.user.last_name }}
         </div>
-        <div class="menu-item {% if request.path == '/class/' %}active{% endif %}"
-            onclick="window.location.href='{{ class_url }}'">
-            <i class="bi bi-book"></i>
-            <span>Management Kelas</span>
-        </div>
-        <div class="menu-item {% if request.path == '/announcements/' %}active{% endif %}"
-            onclick="window.location.href='{{ announcements_url }}'">
-            <i class="bi bi-megaphone"></i>
-            <span>Pengumuman</span>
+        <div class="user-designation text-capitalize">
+            {{ request.user.get_user_type_display }}
         </div>
     </div>
+    <ul class="nav">
+        <li class="nav-item {% if request.path == dashboard_url %}active{% endif %}">
+            <a class="nav-link" href="{{ dashboard_url }}">
+                <i class="mdi mdi-view-dashboard menu-icon"></i>
+                <span class="menu-title">Dashboard</span>
+            </a>
+        </li>
+
+        <li class="nav-item {% if request.path == users_url %}active{% endif %}">
+            <a class="nav-link" href="{{ users_url }}">
+                <i class="mdi mdi-account-multiple menu-icon"></i>
+                <span class="menu-title">Management Akun</span>
+            </a>
+        </li>
+
+        <li class="nav-item {% if request.path == class_url %}active{% endif %}">
+            <a class="nav-link" href="{{ class_url }}">
+                <i class="mdi mdi-book-open-page-variant menu-icon"></i>
+                <span class="menu-title">Management Kelas</span>
+            </a>
+        </li>
+
+        <li class="nav-item {% if request.path == announcements_url %}active{% endif %}">
+            <a class="nav-link" href="{{ announcements_url }}">
+                <i class="mdi mdi-bullhorn menu-icon"></i>
+                <span class="menu-title">Pengumuman</span>
+            </a>
+        </li>
+    </ul>
 </nav>

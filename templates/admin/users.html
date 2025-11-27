@@ -3,629 +3,433 @@
 {% block title %}Manajemen Akun - EduLearn{% endblock %}
 
 {% block content %}
-
-<main class="dashboard-content">
-    <div class="page-header d-flex justify-content-between align-items-center mb-4">
-        <div class="page-title">
-            <h1>Manajemen Akun</h1>
-            <p>Kelola data pengguna sistem pembelajaran</p>
-        </div>
-        <button class="btn btn-primary fs-6 custom-primary-btn" data-bs-toggle="modal" data-bs-target="#addUserModal">
-            <i class="bi bi-plus-circle me-2"></i>Tambah Akun Baru
-        </button>
-    </div>
-
-    <div class="card">
-        <div class="card-body">
-            <div class="mb-4">
-                <div class="input-group custom-search-group">
-                    <span class="input-group-text">
-                        <i class="bi bi-search"></i>
-                    </span>
-                    <input type="text" class="form-control" id="searchInput"
-                        placeholder="Cari berdasarkan nama atau email...">
-                </div>
+<div class="content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <h4 class="page-title mb-2" style="font-weight: bold;">Manajemen Akun</h4>
+                <p class="card-description">Kelola data pengguna sistem pembelajaran</p>
             </div>
-
-            <ul class="nav custom-nav-tabs mb-4" id="accountTabs">
-                <li class="nav-item">
-                    <a class="nav-link active" data-bs-toggle="tab" href="#guru">
-                        <i class="bi bi-person-badge me-2"></i>Guru
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#siswa">
-                        <i class="bi bi-person me-2"></i>Siswa
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#orangtua">
-                        <i class="bi bi-people me-2"></i>Orang Tua
-                    </a>
-                </li>
-            </ul>
-
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="guru">
-                    <div class="table-responsive">
-                        <table class="table custom-table table-hover mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Nama</th>
-                                    <th>Email</th>
-                                    <th>Mata Pelajaran</th>
-                                    <th>Status</th>
-                                    <th class="text-center">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for guru in guru_list %}
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <div class="avatar-sm me-3">
-                                                <div class="avatar-initial bg-gradient-primary rounded-circle">
-                                                    {{ guru.nama.0 }}</div>
-                                            </div>
-                                            <div>
-                                                <div class="fw-semibold">{{ guru.nama }}</div>
-                                                <small class="text-muted">NIP: {{ guru.nip }}</small>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{{ guru.email }}</td>
-                                    <td>{{ guru.mata_pelajaran }}</td>
-                                    <td>
-                                        {% if guru.status == 'aktif' %}
-                                        <span class="badge bg-active">Aktif</span>
-                                        {% else %}
-                                        <span class="badge bg-inactive">Nonaktif</span>
-                                        {% endif %}
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-sm btn-light me-1 custom-edit-btn" data-bs-toggle="modal"
-                                            data-bs-target="#editUserModal" data-type="guru" data-id="{{ guru.nip }}">
-                                            <i class="bi bi-pencil"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-light custom-delete-btn" data-bs-toggle="modal"
-                                            data-bs-target="#deleteUserModal" data-type="guru" data-id="{{ guru.nip }}">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                {% empty %}
-                                <tr>
-                                    <td colspan="5" class="text-center text-muted py-4">
-                                        <i class="bi bi-person-x fs-1 d-block mb-2"></i>
-                                        Tidak ada data guru
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    {% if guru_list.paginator.num_pages > 1 %}
-                    <nav aria-label="Page navigation" class="mt-4">
-                        <ul class="pagination justify-content-center custom-pagination">
-                            {% if guru_list.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=guru&page={{ guru_list.previous_page_number }}"
-                                    tabindex="-1">
-                                    <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                                </a>
-                            </li>
-                            {% else %}
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
-                                    <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                                </a>
-                            </li>
-                            {% endif %}
-
-                            {% for num in guru_list.paginator.page_range %}
-                            {% if guru_list.number == num %}
-                            <li class="page-item active">
-                                <a class="page-link" href="?tab=guru&page={{ num }}">{{ num }}</a>
-                            </li>
-                            {% else %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=guru&page={{ num }}">{{ num }}</a>
-                            </li>
-                            {% endif %}
-                            {% endfor %}
-
-                            {% if guru_list.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=guru&page={{ guru_list.next_page_number }}">
-                                    Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                                </a>
-                            </li>
-                            {% else %}
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" aria-disabled="true">
-                                    Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                                </a>
-                            </li>
-                            {% endif %}
-                        </ul>
-                    </nav>
-                    {% endif %}
-                </div>
-
-                <div class="tab-pane fade" id="siswa">
-                    <div class="table-responsive">
-                        <table class="table custom-table table-hover mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Nama</th>
-                                    <th>Email</th>
-                                    <th>Kelas</th>
-                                    <th>Status</th>
-                                    <th class="text-center">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for siswa in siswa_list %}
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <div class="avatar-sm me-3">
-                                                <div class="avatar-initial bg-gradient-success rounded-circle">
-                                                    {{ siswa.nama.0 }}</div>
-                                            </div>
-                                            <div>
-                                                <div class="fw-semibold">{{ siswa.nama }}</div>
-                                                <small class="text-muted">NISN: {{ siswa.nisn }}</small>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{{ siswa.email }}</td>
-                                    <td>{{ siswa.kelas }}</td>
-                                    <td>
-                                        {% if siswa.status == 'aktif' %}
-                                        <span class="badge bg-active">Aktif</span>
-                                        {% else %}
-                                        <span class="badge bg-inactive">Nonaktif</span>
-                                        {% endif %}
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-sm btn-light me-1 custom-edit-btn" data-bs-toggle="modal"
-                                            data-bs-target="#editUserModal" data-type="siswa"
-                                            data-id="{{ siswa.nisn }}">
-                                            <i class="bi bi-pencil"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-light custom-delete-btn" data-bs-toggle="modal"
-                                            data-bs-target="#deleteUserModal" data-type="siswa"
-                                            data-id="{{ siswa.nisn }}">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                {% empty %}
-                                <tr>
-                                    <td colspan="5" class="text-center text-muted py-4">
-                                        <i class="bi bi-person-x fs-1 d-block mb-2"></i>
-                                        Tidak ada data siswa
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    {% if siswa_list.paginator.num_pages > 1 %}
-                    <nav aria-label="Page navigation" class="mt-4">
-                        <ul class="pagination justify-content-center custom-pagination">
-                            {% if siswa_list.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=siswa&page={{ siswa_list.previous_page_number }}"
-                                    tabindex="-1">
-                                    <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                                </a>
-                            </li>
-                            {% else %}
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
-                                    <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                                </a>
-                            </li>
-                            {% endif %}
-
-                            {% for num in siswa_list.paginator.page_range %}
-                            {% if siswa_list.number == num %}
-                            <li class="page-item active">
-                                <a class="page-link" href="?tab=siswa&page={{ num }}">{{ num }}</a>
-                            </li>
-                            {% else %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=siswa&page={{ num }}">{{ num }}</a>
-                            </li>
-                            {% endif %}
-                            {% endfor %}
-
-                            {% if siswa_list.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=siswa&page={{ siswa_list.next_page_number }}">
-                                    Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                                </a>
-                            </li>
-                            {% else %}
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" aria-disabled="true">
-                                    Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                                </a>
-                            </li>
-                            {% endif %}
-                        </ul>
-                    </nav>
-                    {% endif %}
-                </div>
-
-                <div class="tab-pane fade" id="orangtua">
-                    <div class="table-responsive">
-                        <table class="table custom-table table-hover mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Nama</th>
-                                    <th>Email</th>
-                                    <th>Siswa</th>
-                                    <th>Status</th>
-                                    <th class="text-center">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for orangtua in orangtua_list %}
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <div class="avatar-sm me-3">
-                                                <div class="avatar-initial bg-gradient-warning rounded-circle">
-                                                    {{ orangtua.get_nama_depan|first|upper }}</div>
-                                            </div>
-                                            <div>
-                                                <div class="fw-semibold">{{ orangtua.nama }}</div>
-                                                <small class="text-muted">ID: {{ orangtua.id_orangtua }}</small>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{{ orangtua.email }}</td>
-                                    <td>
-                                        {{ orangtua.get_nama_siswa }}
-                                        {% if orangtua.get_jumlah_siswa > 0 %}
-                                        <small class="text-muted d-block">({{ orangtua.get_jumlah_siswa }}
-                                            siswa)</small>
-                                        {% endif %}
-                                    </td>
-                                    <td>
-                                        {% if orangtua.status == 'aktif' %}
-                                        <span class="badge bg-active">Aktif</span>
-                                        {% else %}
-                                        <span class="badge bg-inactive">Nonaktif</span>
-                                        {% endif %}
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-sm btn-light me-1 custom-edit-btn" data-bs-toggle="modal"
-                                            data-bs-target="#editUserModal" data-type="orangtua"
-                                            data-id="{{ orangtua.id_orangtua }}">
-                                            <i class="bi bi-pencil"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-light custom-delete-btn" data-bs-toggle="modal"
-                                            data-bs-target="#deleteUserModal" data-type="orangtua"
-                                            data-id="{{ orangtua.id_orangtua }}">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                {% empty %}
-                                <tr>
-                                    <td colspan="5" class="text-center text-muted py-4">
-                                        <i class="bi bi-person-x fs-1 d-block mb-2"></i>
-                                        Tidak ada data orang tua
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    {% if orangtua_list.paginator.num_pages > 1 %}
-                    <nav aria-label="Page navigation" class="mt-4">
-                        <ul class="pagination justify-content-center custom-pagination">
-                            {% if orangtua_list.has_previous %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=orangtua&page={{ orangtua_list.previous_page_number }}"
-                                    tabindex="-1">
-                                    <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                                </a>
-                            </li>
-                            {% else %}
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
-                                    <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                                </a>
-                            </li>
-                            {% endif %}
-
-                            {% for num in orangtua_list.paginator.page_range %}
-                            {% if orangtua_list.number == num %}
-                            <li class="page-item active">
-                                <a class="page-link" href="?tab=orangtua&page={{ num }}">{{ num }}</a>
-                            </li>
-                            {% else %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=orangtua&page={{ num }}">{{ num }}</a>
-                            </li>
-                            {% endif %}
-                            {% endfor %}
-
-                            {% if orangtua_list.has_next %}
-                            <li class="page-item">
-                                <a class="page-link" href="?tab=orangtua&page={{ orangtua_list.next_page_number }}">
-                                    Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                                </a>
-                            </li>
-                            {% else %}
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" aria-disabled="true">
-                                    Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                                </a>
-                            </li>
-                            {% endif %}
-                        </ul>
-                    </nav>
-                    {% endif %}
-                </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div></div>
+                <button class="btn btn-primary btn-icon-text" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                    <i class="mdi mdi-plus-circle-outline btn-icon-prepend"></i>
+                    Tambah Akun Baru
+                </button>
             </div>
         </div>
     </div>
-</main>
 
-<div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
-                <h5 class="modal-title" id="addUserModalLabel">Tambah Akun Baru</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body custom-modal-body">
-                <p class="text-muted mb-4">Tambahkan akun pengguna baru ke sistem</p>
-
-                <form id="addUserForm">
-                    <div class="mb-4">
-                        <h6 class="fw-semibold mb-3">Tipe Akun</h6>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Pilih tipe akun</label>
-                                <select class="form-select custom-form-control" id="accountType" name="account_type"
-                                    required>
-                                    <option value="" selected disabled>Pilih tipe akun</option>
-                                    <option value="guru">Guru</option>
-                                    <option value="siswa">Siswa</option>
-                                    <option value="orangtua">Orang Tua</option>
-                                </select>
+    <div class="row">
+        <div class="col-12 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group mb-4">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-transparent">
+                                    <i class="mdi mdi-magnify"></i>
+                                </span>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Nama Lengkap</label>
-                                <input type="text" class="form-control custom-form-control" name="nama"
-                                    placeholder="Masukkan nama lengkap" required>
-                            </div>
+                            <input type="text" class="form-control" id="searchInput"
+                                placeholder="Cari berdasarkan nama atau email...">
                         </div>
                     </div>
 
-                    <div class="mb-4">
-                        <h6 class="fw-semibold mb-3">Email</h6>
-                        <div class="mb-3">
-                            <input type="email" class="form-control custom-form-control" placeholder="contoh@email.com"
-                                name="email" required>
-                        </div>
-                    </div>
+                    <ul class="nav nav-tabs" id="accountTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="guru-tab" data-bs-toggle="tab" href="#guru" role="tab">
+                                <i class="mdi mdi-teach mr-2"></i>Guru
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="siswa-tab" data-bs-toggle="tab" href="#siswa" role="tab">
+                                <i class="mdi mdi-account mr-2"></i>Siswa
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="orangtua-tab" data-bs-toggle="tab" href="#orangtua" role="tab">
+                                <i class="mdi mdi-account-group mr-2"></i>Orang Tua
+                            </a>
+                        </li>
+                    </ul>
 
-                    <div class="mb-4">
-                        <h6 class="fw-semibold mb-3">Password</h6>
-                        <div class="mb-3">
-                            <input type="password" class="form-control custom-form-control" name="password"
-                                placeholder="Masukkan password" required>
-                        </div>
-                    </div>
-
-                    <div id="additionalInfo">
-                        <div class="additional-section" id="siswaInfo" style="display: none;">
-                            <h6 class="fw-semibold mb-3">Informasi Siswa</h6>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label">Kelas</label>
-                                    <select class="form-select custom-form-control" name="kelas">
-                                        {% for kelas in daftar_kelas %}
-                                        <option value="{{ kelas.nama_kelas }}">{{ kelas.nama_kelas }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label">NISN</label>
-                                    <input type="text" class="form-control custom-form-control" name="nisn"
-                                        placeholder="Masukkan NISN">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="additional-section" id="guruInfo" style="display: none;">
-                            <h6 class="fw-semibold mb-3">Informasi Guru</h6>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label">Mata Pelajaran</label>
-                                    <input type="text" class="form-control custom-form-control" name="mapel"
-                                        placeholder="Masukkan mata pelajaran">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label">NIP</label>
-                                    <input type="text" class="form-control custom-form-control" name="nip"
-                                        placeholder="Masukkan NIP">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="additional-section" id="orangtuaInfo" style="display: none;">
-                            <h6 class="fw-semibold mb-3">Informasi Orang Tua</h6>
-                            <div class="row">
-                                <div class="col-12 mb-3">
-                                    <label class="form-label">Siswa yang Diasuh</label>
-                                    <div class="student-selection-container">
-                                        <div class="input-group mb-2">
-                                            <span class="input-group-text">
-                                                <i class="bi bi-search"></i>
-                                            </span>
-                                            <input type="text" class="form-control custom-form-control student-search"
-                                                placeholder="Cari siswa...">
-                                        </div>
-                                        <div class="student-list-container">
-                                            <div class="student-list">
-                                                {% for siswa in semua_siswa %}
-                                                <div class="form-check student-item">
-                                                    <input class="form-check-input" type="checkbox"
-                                                        value="{{ siswa.nisn }}" id="student{{ forloop.counter }}">
-                                                    <label class="form-check-label" for="student{{ forloop.counter }}">
-                                                        {{ siswa.nama }} ({{ siswa.nisn }}) - {{ siswa.kelas }}
-                                                    </label>
+                    <div class="tab-content mt-4">
+                        <div class="tab-pane fade show active" id="guru" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>Email</th>
+                                            <th>Mata Pelajaran</th>
+                                            <th>Status</th>
+                                            <th class="text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for guru in guru_list %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="mr-3">
+                                                        <div class="avatar-initial bg-gradient-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="width: 40px; height: 40px; font-weight: 600; color: white;">
+                                                            {{ guru.nama.0 }}
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <div class="font-weight-bold">{{ guru.nama }}</div>
+                                                        <small class="text-muted">NIP: {{ guru.nip }}</small>
+                                                    </div>
                                                 </div>
-                                                {% endfor %}
-                                            </div>
-                                        </div>
-                                        <small class="text-muted">Pilih satu atau lebih siswa yang diasuh</small>
-                                    </div>
-                                </div>
+                                            </td>
+                                            <td>{{ guru.email }}</td>
+                                            <td>{{ guru.mata_pelajaran }}</td>
+                                            <td>
+                                                {% if guru.status == 'aktif' %}
+                                                <label class="badge badge-success">Aktif</label>
+                                                {% else %}
+                                                <label class="badge badge-danger">Nonaktif</label>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-center">
+                                                <button class="btn btn-outline-primary btn-sm mr-2 custom-edit-btn"
+                                                    data-bs-toggle="modal" data-bs-target="#editUserModal"
+                                                    data-type="guru" data-id="{{ guru.nip }}">
+                                                    <i class="mdi mdi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm custom-delete-btn"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteUserModal"
+                                                    data-type="guru" data-id="{{ guru.nip }}">
+                                                    <i class="mdi mdi-delete"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                <i class="mdi mdi-account-off mdi-48px d-block mb-2"></i>
+                                                Tidak ada data guru
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
                             </div>
-                        </div>
-                    </div>
 
-                    <div class="mb-4">
-                        <h6 class="fw-semibold mb-3">Status</h6>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="status" id="statusAktif" value="aktif"
-                                checked>
-                            <label class="form-check-label" for="statusAktif">Aktif</label>
+                            {% if guru_list.paginator.num_pages > 1 %}
+                            <nav class="mt-4">
+                                <ul class="pagination justify-content-center">
+                                    {% if guru_list.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?tab=guru&page={{ guru_list.previous_page_number }}">
+                                            <i class="mdi mdi-chevron-left"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% for num in guru_list.paginator.page_range %}
+                                    <li class="page-item {% if guru_list.number == num %}active{% endif %}">
+                                        <a class="page-link" href="?tab=guru&page={{ num }}">{{ num }}</a>
+                                    </li>
+                                    {% endfor %}
+
+                                    {% if guru_list.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?tab=guru&page={{ guru_list.next_page_number }}">
+                                            <i class="mdi mdi-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                            {% endif %}
                         </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="status" id="statusNonaktif"
-                                value="nonaktif">
-                            <label class="form-check-label" for="statusNonaktif">Nonaktif</label>
+
+                        <div class="tab-pane fade" id="siswa" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>Email</th>
+                                            <th>Kelas</th>
+                                            <th>Status</th>
+                                            <th class="text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for siswa in siswa_list %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="mr-3">
+                                                        <div class="avatar-initial bg-gradient-success rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="width: 40px; height: 40px; font-weight: 600; color: white;">
+                                                            {{ siswa.nama.0 }}
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <div class="font-weight-bold">{{ siswa.nama }}</div>
+                                                        <small class="text-muted">NISN: {{ siswa.nisn }}</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>{{ siswa.email }}</td>
+                                            <td>{{ siswa.kelas }}</td>
+                                            <td>
+                                                {% if siswa.status == 'aktif' %}
+                                                <label class="badge badge-success">Aktif</label>
+                                                {% else %}
+                                                <label class="badge badge-danger">Nonaktif</label>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-center">
+                                                <button class="btn btn-outline-primary btn-sm mr-2 custom-edit-btn"
+                                                    data-bs-toggle="modal" data-bs-target="#editUserModal"
+                                                    data-type="siswa" data-id="{{ siswa.nisn }}">
+                                                    <i class="mdi mdi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm custom-delete-btn"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteUserModal"
+                                                    data-type="siswa" data-id="{{ siswa.nisn }}">
+                                                    <i class="mdi mdi-delete"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                <i class="mdi mdi-account-off mdi-48px d-block mb-2"></i>
+                                                Tidak ada data siswa
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {% if siswa_list.paginator.num_pages > 1 %}
+                            <nav class="mt-4">
+                                <ul class="pagination justify-content-center">
+                                    {% if siswa_list.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link"
+                                            href="?tab=siswa&page={{ siswa_list.previous_page_number }}">
+                                            <i class="mdi mdi-chevron-left"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% for num in siswa_list.paginator.page_range %}
+                                    <li class="page-item {% if siswa_list.number == num %}active{% endif %}">
+                                        <a class="page-link" href="?tab=siswa&page={{ num }}">{{ num }}</a>
+                                    </li>
+                                    {% endfor %}
+
+                                    {% if siswa_list.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?tab=siswa&page={{ siswa_list.next_page_number }}">
+                                            <i class="mdi mdi-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                            {% endif %}
+                        </div>
+
+                        <div class="tab-pane fade" id="orangtua" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama</th>
+                                            <th>Email</th>
+                                            <th>Siswa</th>
+                                            <th>Status</th>
+                                            <th class="text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for orangtua in orangtua_list %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="mr-3">
+                                                        <div class="avatar-initial bg-gradient-warning rounded-circle d-flex align-items-center justify-content-center"
+                                                            style="width: 40px; height: 40px; font-weight: 600; color: white;">
+                                                            {{ orangtua.get_nama_depan|first|upper }}
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <div class="font-weight-bold">{{ orangtua.nama }}</div>
+                                                        <small class="text-muted">ID: {{ orangtua.id_orangtua }}</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>{{ orangtua.email }}</td>
+                                            <td>
+                                                {{ orangtua.get_nama_siswa }}
+                                                {% if orangtua.get_jumlah_siswa > 0 %}
+                                                <small class="text-muted d-block">({{ orangtua.get_jumlah_siswa }}
+                                                    siswa)</small>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if orangtua.status == 'aktif' %}
+                                                <label class="badge badge-success">Aktif</label>
+                                                {% else %}
+                                                <label class="badge badge-danger">Nonaktif</label>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-center">
+                                                <button class="btn btn-outline-primary btn-sm mr-2 custom-edit-btn"
+                                                    data-bs-toggle="modal" data-bs-target="#editUserModal"
+                                                    data-type="orangtua" data-id="{{ orangtua.id_orangtua }}">
+                                                    <i class="mdi mdi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm custom-delete-btn"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteUserModal"
+                                                    data-type="orangtua" data-id="{{ orangtua.id_orangtua }}">
+                                                    <i class="mdi mdi-delete"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                <i class="mdi mdi-account-off mdi-48px d-block mb-2"></i>
+                                                Tidak ada data orang tua
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            {% if orangtua_list.paginator.num_pages > 1 %}
+                            <nav class="mt-4">
+                                <ul class="pagination justify-content-center">
+                                    {% if orangtua_list.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link"
+                                            href="?tab=orangtua&page={{ orangtua_list.previous_page_number }}">
+                                            <i class="mdi mdi-chevron-left"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+
+                                    {% for num in orangtua_list.paginator.page_range %}
+                                    <li class="page-item {% if orangtua_list.number == num %}active{% endif %}">
+                                        <a class="page-link" href="?tab=orangtua&page={{ num }}">{{ num }}</a>
+                                    </li>
+                                    {% endfor %}
+
+                                    {% if orangtua_list.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link"
+                                            href="?tab=orangtua&page={{ orangtua_list.next_page_number }}">
+                                            <i class="mdi mdi-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                            {% endif %}
                         </div>
                     </div>
-                </form>
-            </div>
-            <div class="modal-footer custom-modal-footer">
-                <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                    data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary custom-save-btn" id="saveUserBtn">Simpan</button>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
-                <h5 class="modal-title" id="editUserModalLabel">Edit Data Akun</h5>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addUserModalLabel">Tambah Akun Baru</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body custom-modal-body">
-                <p class="text-muted mb-4">Edit data pengguna sistem</p>
+            <div class="modal-body">
+                <p class="card-description">Tambahkan akun pengguna baru ke sistem</p>
 
-                <form id="editUserForm">
-                    <input type="hidden" id="editUserId" name="id">
-                    <input type="hidden" id="editUserType" name="type">
-
-                    <div class="mb-4">
-                        <h6 class="fw-semibold mb-3">Informasi Umum</h6>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Tipe Akun</label>
-                                <select class="form-select custom-form-control" id="editAccountType" disabled>
-                                    <option value="guru">Guru</option>
-                                    <option value="siswa">Siswa</option>
-                                    <option value="orangtua">Orang Tua</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Nama Lengkap</label>
-                                <input type="text" class="form-control custom-form-control" id="editNama" name="nama"
-                                    required>
-                            </div>
-                        </div>
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <label class="form-label">Tipe Akun</label>
+                        <select class="form-control" id="accountType" name="account_type" required>
+                            <option value="" selected disabled>Pilih tipe akun</option>
+                            <option value="guru">Guru</option>
+                            <option value="siswa">Siswa</option>
+                            <option value="orangtua">Orang Tua</option>
+                        </select>
                     </div>
 
-                    <div class="mb-4">
-                        <h6 class="fw-semibold mb-3">Kontak</h6>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Email</label>
-                                <input type="email" class="form-control custom-form-control" id="editEmail" name="email"
-                                    required>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Password</label>
-                                <input type="password" class="form-control custom-form-control" name="password"
-                                    placeholder="Biarkan kosong jika tidak ingin mengubah">
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-control" name="nama" placeholder="Masukkan nama lengkap"
+                            required>
                     </div>
 
-                    <div class="mb-4" id="editGuruInfo">
-                        <h6 class="fw-semibold mb-3">Informasi Tambahan</h6>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Mata Pelajaran</label>
-                                <input type="text" class="form-control custom-form-control" id="editMapel"
-                                    name="mata_pelajaran" placeholder="Masukkan mata pelajaran">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">NIP</label>
-                                <input type="text" class="form-control custom-form-control" id="editNip" name="nip"
-                                    readonly>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="contoh@email.com" name="email" required>
                     </div>
 
-                    <div class="mb-4" id="editSiswaInfo" style="display: none;">
-                        <h6 class="fw-semibold mb-3">Informasi Siswa</h6>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password" placeholder="Masukkan password"
+                            required>
+                    </div>
+
+                    <div id="additionalInfo">
+                        <div class="additional-section" id="siswaInfo" style="display: none;">
+                            <div class="form-group">
                                 <label class="form-label">Kelas</label>
-                                <select class="form-select custom-form-control" id="editKelas" name="kelas">
+                                <select class="form-control" name="kelas">
                                     {% for kelas in daftar_kelas %}
                                     <option value="{{ kelas.nama_kelas }}">{{ kelas.nama_kelas }}</option>
                                     {% endfor %}
                                 </select>
                             </div>
-                            <div class="col-md-6 mb-3">
+                            <div class="form-group">
                                 <label class="form-label">NISN</label>
-                                <input type="text" class="form-control custom-form-control" id="editNisn" name="nisn"
-                                    readonly>
+                                <input type="text" class="form-control" name="nisn" placeholder="Masukkan NISN">
                             </div>
                         </div>
-                    </div>
 
-                    <div class="mb-4" id="editOrangtuaInfo" style="display: none;">
-                        <h6 class="fw-semibold mb-3">Informasi Orang Tua</h6>
-                        <div class="row">
-                            <div class="col-12 mb-3">
+                        <div class="additional-section" id="guruInfo" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Mata Pelajaran</label>
+                                <input type="text" class="form-control" name="mapel"
+                                    placeholder="Masukkan mata pelajaran">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">NIP</label>
+                                <input type="text" class="form-control" name="nip" placeholder="Masukkan NIP">
+                            </div>
+                        </div>
+
+                        <div class="additional-section" id="orangtuaInfo" style="display: none;">
+                            <div class="form-group">
                                 <label class="form-label">Siswa yang Diasuh</label>
                                 <div class="student-selection-container">
                                     <div class="input-group mb-2">
                                         <span class="input-group-text">
-                                            <i class="bi bi-search"></i>
+                                            <i class="mdi mdi-magnify"></i>
                                         </span>
-                                        <input type="text" class="form-control custom-form-control edit-student-search"
+                                        <input type="text" class="form-control student-search"
                                             placeholder="Cari siswa...">
                                     </div>
-                                    <div class="student-list-container">
-                                        <div class="student-list" id="editStudentList">
+                                    <div class="student-list-container" style="max-height: 200px; overflow-y: auto;">
+                                        <div class="student-list">
                                             {% for siswa in semua_siswa %}
                                             <div class="form-check student-item">
                                                 <input class="form-check-input" type="checkbox" value="{{ siswa.nisn }}"
-                                                    id="editStudent{{ forloop.counter }}">
-                                                <label class="form-check-label" for="editStudent{{ forloop.counter }}">
+                                                    id="student{{ forloop.counter }}">
+                                                <label class="form-check-label" for="student{{ forloop.counter }}">
                                                     {{ siswa.nama }} ({{ siswa.nisn }}) - {{ siswa.kelas }}
                                                 </label>
                                             </div>
@@ -638,25 +442,146 @@
                         </div>
                     </div>
 
-                    <div class="mb-4">
-                        <h6 class="fw-semibold mb-3">Status</h6>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="status" id="editStatusAktif"
-                                value="aktif" checked>
-                            <label class="form-check-label" for="editStatusAktif">Aktif</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="status" id="editStatusNonaktif"
-                                value="nonaktif">
-                            <label class="form-check-label" for="editStatusNonaktif">Nonaktif</label>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="status" id="statusAktif"
+                                    value="aktif" checked>
+                                <label class="form-check-label" for="statusAktif">Aktif</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="status" id="statusNonaktif"
+                                    value="nonaktif">
+                                <label class="form-check-label" for="statusNonaktif">Nonaktif</label>
+                            </div>
                         </div>
                     </div>
                 </form>
             </div>
-            <div class="modal-footer custom-modal-footer">
-                <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                    data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary custom-save-btn" id="updateUserBtn">Perbarui</button>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" id="saveUserBtn">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editUserModalLabel">Edit Data Akun</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="card-description">Edit data pengguna sistem</p>
+
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserId" name="id">
+                    <input type="hidden" id="editUserType" name="type">
+
+                    <div class="form-group">
+                        <label class="form-label">Tipe Akun</label>
+                        <select class="form-control" id="editAccountType" disabled>
+                            <option value="guru">Guru</option>
+                            <option value="siswa">Siswa</option>
+                            <option value="orangtua">Orang Tua</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="editNama" name="nama" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="editEmail" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password"
+                            placeholder="Biarkan kosong jika tidak ingin mengubah">
+                    </div>
+
+                    <div id="editGuruInfo">
+                        <div class="form-group">
+                            <label class="form-label">Mata Pelajaran</label>
+                            <input type="text" class="form-control" id="editMapel" name="mata_pelajaran"
+                                placeholder="Masukkan mata pelajaran">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">NIP</label>
+                            <input type="text" class="form-control" id="editNip" name="nip" readonly>
+                        </div>
+                    </div>
+
+                    <div id="editSiswaInfo" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-control" id="editKelas" name="kelas">
+                                {% for kelas in daftar_kelas %}
+                                <option value="{{ kelas.nama_kelas }}">{{ kelas.nama_kelas }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">NISN</label>
+                            <input type="text" class="form-control" id="editNisn" name="nisn" readonly>
+                        </div>
+                    </div>
+
+                    <div id="editOrangtuaInfo" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Siswa yang Diasuh</label>
+                            <div class="student-selection-container">
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">
+                                        <i class="mdi mdi-magnify"></i>
+                                    </span>
+                                    <input type="text" class="form-control edit-student-search"
+                                        placeholder="Cari siswa...">
+                                </div>
+                                <div class="student-list-container" style="max-height: 200px; overflow-y: auto;">
+                                    <div class="student-list" id="editStudentList">
+                                        {% for siswa in semua_siswa %}
+                                        <div class="form-check student-item">
+                                            <input class="form-check-input" type="checkbox" value="{{ siswa.nisn }}"
+                                                id="editStudent{{ forloop.counter }}">
+                                            <label class="form-check-label" for="editStudent{{ forloop.counter }}">
+                                                {{ siswa.nama }} ({{ siswa.nisn }}) - {{ siswa.kelas }}
+                                            </label>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <small class="text-muted">Pilih satu atau lebih siswa yang diasuh</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="status" id="editStatusAktif"
+                                    value="aktif" checked>
+                                <label class="form-check-label" for="editStatusAktif">Aktif</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="status" id="editStatusNonaktif"
+                                    value="nonaktif">
+                                <label class="form-check-label" for="editStatusNonaktif">Nonaktif</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" id="updateUserBtn">Perbarui</button>
             </div>
         </div>
     </div>
@@ -664,19 +589,20 @@
 
 <div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-md">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
+        <div class="modal-content">
+            <div class="modal-header">
                 <h5 class="modal-title text-danger" id="deleteUserModalLabel">
-                    <i class="bi bi-exclamation-triangle me-2"></i>Konfirmasi Hapus
+                    <i class="mdi mdi-alert-circle-outline mr-2"></i>Konfirmasi Hapus
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body custom-modal-body text-center">
+            <div class="modal-body text-center">
                 <div class="mb-4">
-                    <div class="avatar-initial bg-gradient-primary rounded-circle mx-auto mb-3"
-                        style="width: 60px; height: 60px; line-height: 60px; font-size: 20px;" id="deleteUserAvatar">
+                    <div class="avatar-initial bg-gradient-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                        style="width: 60px; height: 60px; font-weight: 600; color: white; font-size: 20px;"
+                        id="deleteUserAvatar">
                     </div>
-                    <h5 class="fw-semibold" id="deleteUserName"></h5>
+                    <h5 class="font-weight-bold" id="deleteUserName"></h5>
                     <p class="text-muted mb-2" id="deleteUserRole"></p>
                     <p class="text-muted" id="deleteUserId"></p>
                 </div>
@@ -684,84 +610,13 @@
                     Apakah Anda yakin ingin menghapus akun ini? Tindakan ini tidak dapat dibatalkan.
                 </p>
             </div>
-            <div class="modal-footer custom-modal-footer justify-content-center">
-                <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                    data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn custom-save-btn" id="confirmDeleteBtn">Ya, Hapus Akun</button>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Ya, Hapus Akun</button>
             </div>
         </div>
     </div>
 </div>
-
-{% block extra_css %}
-<style>
-    .custom-notification {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 9999;
-        min-width: 300px;
-        max-width: 400px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        animation: slideInRight 0.3s ease-out;
-    }
-
-    .custom-notification.success {
-        background: #d1fae5;
-        border: 1px solid #10b981;
-        color: #065f46;
-    }
-
-    .custom-notification.error {
-        background: #fee2e2;
-        border: 1px solid #ef4444;
-        color: #7f1d1d;
-    }
-
-    @keyframes slideInRight {
-        from {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-
-    .notification-content {
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .notification-icon {
-        font-size: 24px;
-        font-weight: bold;
-    }
-
-    .notification-message {
-        flex: 1;
-    }
-
-    .notification-close {
-        background: none;
-        border: none;
-        font-size: 20px;
-        cursor: pointer;
-        color: inherit;
-        opacity: 0.7;
-    }
-
-    .notification-close:hover {
-        opacity: 1;
-    }
-</style>
-{% endblock %}
-
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const accountTypeSelect = document.getElementById('accountType');
@@ -770,19 +625,49 @@
         let currentEditId = null;
         let currentEditType = null;
 
-        function showNotification(message, type = 'success') {
-            console.log('Menampilkan notifikasi:', message, type);
+        function getModalInstance(modalElement) {
+            try {
+                const existingInstance = bootstrap.Modal.getInstance(modalElement);
+                if (existingInstance) {
+                    return existingInstance;
+                }
+                return new bootstrap.Modal(modalElement);
+            } catch (error) {
+                return new bootstrap.Modal(modalElement);
+            }
+        }
 
+        function closeModal(modalId) {
+            const modalElement = document.getElementById(modalId);
+            if (modalElement) {
+                try {
+                    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+                    if (modalInstance) {
+                        modalInstance.hide();
+                    } else {
+                        const modal = new bootstrap.Modal(modalElement);
+                        modal.hide();
+                    }
+                } catch (error) {
+                    $(modalElement).modal('hide');
+                }
+            }
+        }
+
+        function showNotification(message, type = 'success') {
             const oldNotifications = document.querySelectorAll('.custom-notification');
             oldNotifications.forEach(notif => notif.remove());
 
             const notification = document.createElement('div');
             notification.className = `custom-notification ${type}`;
+
+            let icon = '✓';
+            if (type === 'error') icon = '✗';
+            if (type === 'warning') icon = '⚠';
+
             notification.innerHTML = `
             <div class="notification-content">
-                <div class="notification-icon">
-                    ${type === 'success' ? '✓' : type === 'error' ? '✗' : '⚠'}
-                </div>
+                <div class="notification-icon">${icon}</div>
                 <div class="notification-message">${message}</div>
                 <button class="notification-close">&times;</button>
             </div>
@@ -790,61 +675,85 @@
 
             document.body.appendChild(notification);
 
+            notification.style.transform = 'translateX(100%)';
+            notification.style.opacity = '0';
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 10);
+
             const closeBtn = notification.querySelector('.notification-close');
             closeBtn.addEventListener('click', function () {
-                notification.remove();
+                closeNotification(notification);
             });
 
             setTimeout(() => {
                 if (notification.parentElement) {
-                    notification.remove();
+                    closeNotification(notification);
                 }
             }, 4000);
 
             return notification;
         }
 
-        accountTypeSelect.addEventListener('change', function () {
-            additionalSections.forEach(section => {
-                section.style.display = 'none';
-            });
+        function closeNotification(notification) {
+            notification.style.transform = 'translateX(100%)';
+            notification.style.opacity = '0';
 
-            const selectedType = this.value;
-            if (selectedType) {
-                const targetSection = document.getElementById(`${selectedType}Info`);
-                if (targetSection) {
-                    targetSection.style.display = 'block';
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
                 }
-            }
-        });
+            }, 300);
+        }
 
-        searchInput.addEventListener('input', function () {
-            const searchTerm = this.value.toLowerCase();
-            const activeTab = document.querySelector('.tab-pane.active');
-            const rows = activeTab.querySelectorAll('tbody tr');
+        if (accountTypeSelect) {
+            accountTypeSelect.addEventListener('change', function () {
+                additionalSections.forEach(section => {
+                    section.style.display = 'none';
+                });
 
-            rows.forEach(row => {
-                const nameCell = row.querySelector('.fw-semibold');
-                const emailCell = row.querySelector('td:nth-child(2)');
-
-                if (nameCell && emailCell) {
-                    const name = nameCell.textContent.toLowerCase();
-                    const email = emailCell.textContent.toLowerCase();
-
-                    if (name.includes(searchTerm) || email.includes(searchTerm)) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
+                const selectedType = this.value;
+                if (selectedType) {
+                    const targetSection = document.getElementById(`${selectedType}Info`);
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
                     }
                 }
             });
-        });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                const searchTerm = this.value.toLowerCase();
+                const activeTab = document.querySelector('.tab-pane.active');
+                if (activeTab) {
+                    const rows = activeTab.querySelectorAll('tbody tr');
+                    rows.forEach(row => {
+                        const nameCell = row.querySelector('.font-weight-bold');
+                        const emailCell = row.querySelector('td:nth-child(2)');
+                        let shouldShow = false;
+
+                        if (nameCell && emailCell) {
+                            const name = nameCell.textContent.toLowerCase();
+                            const email = emailCell.textContent.toLowerCase();
+                            shouldShow = name.includes(searchTerm) || email.includes(searchTerm);
+                        }
+
+                        row.style.display = shouldShow ? '' : 'none';
+                    });
+                }
+            });
+        }
 
         document.querySelectorAll('.custom-edit-btn').forEach(btn => {
             btn.addEventListener('click', function () {
                 const userType = this.getAttribute('data-type');
                 const userId = this.getAttribute('data-id');
-                loadUserDetail(userType, userId);
+                if (userType && userId) {
+                    loadUserDetail(userType, userId);
+                }
             });
         });
 
@@ -852,37 +761,50 @@
             btn.addEventListener('click', function () {
                 const userType = this.getAttribute('data-type');
                 const userId = this.getAttribute('data-id');
-                const userName = this.closest('tr').querySelector('.fw-semibold').textContent;
-                showDeleteConfirmation(userType, userId, userName);
+                const row = this.closest('tr');
+                if (row) {
+                    const userName = row.querySelector('.font-weight-bold')?.textContent || 'User';
+                    if (userType && userId) {
+                        showDeleteConfirmation(userType, userId, userName);
+                    }
+                }
             });
         });
 
         async function loadUserDetail(userType, userId) {
             try {
                 const response = await fetch(`/users/detail/?type=${userType}&id=${userId}`);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
                 const data = await response.json();
 
                 if (data.success) {
                     currentEditId = userId;
                     currentEditType = userType;
                     populateEditForm(data.data, userType);
-                    const modal = new bootstrap.Modal(document.getElementById('editUserModal'));
-                    modal.show();
+
+                    const modalElement = document.getElementById('editUserModal');
+                    if (modalElement) {
+                        const modal = getModalInstance(modalElement);
+                        modal.show();
+                    }
                 } else {
-                    showNotification('Gagal memuat data pengguna', 'error');
+                    showNotification('Gagal memuat data pengguna: ' + (data.message || 'Unknown error'), 'error');
                 }
             } catch (error) {
-                console.error('Error loading user detail:', error);
-                showNotification('Gagal memuat data pengguna', 'error');
+                showNotification('Gagal memuat data pengguna: ' + error.message, 'error');
             }
         }
 
         function populateEditForm(data, userType) {
-            document.getElementById('editUserId').value = data.nip || data.nisn || data.id_orangtua;
+            document.getElementById('editUserId').value = data.nip || data.nisn || data.id_orangtua || '';
             document.getElementById('editUserType').value = userType;
             document.getElementById('editAccountType').value = userType;
-            document.getElementById('editNama').value = data.nama;
-            document.getElementById('editEmail').value = data.email;
+            document.getElementById('editNama').value = data.nama || '';
+            document.getElementById('editEmail').value = data.email || '';
 
             document.getElementById('editGuruInfo').style.display = 'none';
             document.getElementById('editSiswaInfo').style.display = 'none';
@@ -890,49 +812,58 @@
 
             if (userType === 'guru') {
                 document.getElementById('editGuruInfo').style.display = 'block';
-                document.getElementById('editNip').value = data.nip;
-                document.getElementById('editNip').readOnly = true;
-                document.getElementById('editMapel').value = data.mata_pelajaran;
+                document.getElementById('editNip').value = data.nip || '';
+                document.getElementById('editMapel').value = data.mata_pelajaran || '';
             } else if (userType === 'siswa') {
                 document.getElementById('editSiswaInfo').style.display = 'block';
-                document.getElementById('editNisn').value = data.nisn;
-                document.getElementById('editNisn').readOnly = true;
-                document.getElementById('editKelas').value = data.kelas;
+                document.getElementById('editNisn').value = data.nisn || '';
+                document.getElementById('editKelas').value = data.kelas || '';
             } else if (userType === 'orangtua') {
                 document.getElementById('editOrangtuaInfo').style.display = 'block';
+                const siswaIds = data.siswa_ids || [];
                 const checkboxes = document.querySelectorAll('#editStudentList input[type="checkbox"]');
                 checkboxes.forEach(checkbox => {
-                    checkbox.checked = data.siswa_ids.includes(checkbox.value);
+                    checkbox.checked = siswaIds.includes(checkbox.value);
                 });
             }
 
             const statusAktif = document.getElementById('editStatusAktif');
             const statusNonaktif = document.getElementById('editStatusNonaktif');
 
-            statusAktif.checked = false;
-            statusNonaktif.checked = false;
+            if (statusAktif && statusNonaktif) {
+                statusAktif.checked = false;
+                statusNonaktif.checked = false;
 
-            if (data.status === 'nonaktif') {
-                statusNonaktif.checked = true;
-                console.log('Set status nonaktif checked');
-            } else {
-                statusAktif.checked = true;
-                console.log('Set status aktif checked');
+                if (data.status === 'nonaktif') {
+                    statusNonaktif.checked = true;
+                } else {
+                    statusAktif.checked = true;
+                }
             }
         }
 
         function showDeleteConfirmation(userType, userId, userName) {
-            const modal = new bootstrap.Modal(document.getElementById('deleteUserModal'));
+            const modalElement = document.getElementById('deleteUserModal');
+            if (!modalElement) return;
 
-            document.getElementById('deleteUserAvatar').textContent = userName.charAt(0);
-            document.getElementById('deleteUserName').textContent = userName;
-            document.getElementById('deleteUserRole').textContent = userType.charAt(0).toUpperCase() + userType.slice(1);
-            document.getElementById('deleteUserId').textContent = 'ID: ' + userId;
+            const avatar = document.getElementById('deleteUserAvatar');
+            const nameElement = document.getElementById('deleteUserName');
+            const roleElement = document.getElementById('deleteUserRole');
+            const idElement = document.getElementById('deleteUserId');
 
-            document.getElementById('confirmDeleteBtn').onclick = function () {
-                deleteUser(userType, userId);
-            };
+            if (avatar) avatar.textContent = userName.charAt(0).toUpperCase();
+            if (nameElement) nameElement.textContent = userName;
+            if (roleElement) roleElement.textContent = userType.charAt(0).toUpperCase() + userType.slice(1);
+            if (idElement) idElement.textContent = 'ID: ' + userId;
 
+            const confirmBtn = document.getElementById('confirmDeleteBtn');
+            if (confirmBtn) {
+                confirmBtn.onclick = function () {
+                    deleteUser(userType, userId);
+                };
+            }
+
+            const modal = getModalInstance(modalElement);
             modal.show();
         }
 
@@ -950,46 +881,61 @@
                     })
                 });
 
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
                 const data = await response.json();
 
                 if (data.success) {
                     showNotification('Akun berhasil dihapus!', 'success');
+                    closeModal('deleteUserModal');
                     setTimeout(() => {
                         location.reload();
                     }, 1500);
                 } else {
-                    showNotification('Gagal menghapus akun: ' + data.message, 'error');
+                    showNotification('Gagal menghapus akun: ' + (data.message || 'Unknown error'), 'error');
                 }
             } catch (error) {
-                console.error('Error deleting user:', error);
-                showNotification('Terjadi kesalahan saat menghapus akun', 'error');
+                showNotification('Terjadi kesalahan saat menghapus akun: ' + error.message, 'error');
             }
         }
 
         async function saveNewUser() {
-            const formData = new FormData(document.getElementById('addUserForm'));
-            const userType = document.getElementById('accountType').value;
-
-            const data = {
-                type: userType,
-                nama: formData.get('nama'),
-                email: formData.get('email'),
-                status: document.querySelector('input[name="status"]:checked').value
-            };
-
-            if (userType === 'guru') {
-                data.nip = formData.get('nip') || '';
-                data.mata_pelajaran = formData.get('mapel') || '';
-            } else if (userType === 'siswa') {
-                data.nisn = formData.get('nisn') || '';
-                data.kelas = formData.get('kelas') || '';
-            } else if (userType === 'orangtua') {
-                const selectedSiswa = Array.from(document.querySelectorAll('.student-item input:checked'))
-                    .map(checkbox => checkbox.value);
-                data.siswa_ids = selectedSiswa;
-            }
-
             try {
+                const form = document.getElementById('addUserForm');
+                if (!form) {
+                    showNotification('Form tidak ditemukan', 'error');
+                    return;
+                }
+
+                const userType = document.getElementById('accountType')?.value;
+                if (!userType) {
+                    showNotification('Pilih tipe akun terlebih dahulu', 'error');
+                    return;
+                }
+
+                const formData = new FormData(form);
+                const data = {
+                    type: userType,
+                    nama: formData.get('nama') || '',
+                    email: formData.get('email') || '',
+                    status: document.querySelector('input[name="status"]:checked')?.value || 'aktif'
+                };
+
+                if (userType === 'guru') {
+                    data.nip = formData.get('nip') || '';
+                    data.mata_pelajaran = formData.get('mapel') || '';
+                } else if (userType === 'siswa') {
+                    data.nisn = formData.get('nisn') || '';
+                    data.kelas = formData.get('kelas') || '';
+                } else if (userType === 'orangtua') {
+                    const selectedSiswa = Array.from(document.querySelectorAll('.student-item input:checked'))
+                        .map(checkbox => checkbox.value)
+                        .filter(value => value);
+                    data.siswa_ids = selectedSiswa;
+                }
+
                 const response = await fetch('/users/add/', {
                     method: 'POST',
                     headers: {
@@ -999,13 +945,16 @@
                     body: JSON.stringify(data)
                 });
 
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
                 const result = await response.json();
 
                 if (result.success) {
                     showNotification('Data berhasil disimpan!', 'success');
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('addUserModal'));
-                    modal.hide();
-                    document.getElementById('addUserForm').reset();
+                    closeModal('addUserModal');
+                    form.reset();
                     additionalSections.forEach(section => {
                         section.style.display = 'none';
                     });
@@ -1013,48 +962,52 @@
                         location.reload();
                     }, 1500);
                 } else {
-                    showNotification('Gagal menyimpan data: ' + result.message, 'error');
+                    showNotification('Gagal menyimpan data: ' + (result.message || 'Unknown error'), 'error');
                 }
             } catch (error) {
-                console.error('Error saving user:', error);
-                showNotification('Terjadi kesalahan saat menyimpan data', 'error');
+                showNotification('Terjadi kesalahan saat menyimpan data: ' + error.message, 'error');
             }
         }
 
         async function updateUser() {
-            const formData = new FormData(document.getElementById('editUserForm'));
-
-            const statusRadios = document.querySelectorAll('#editUserModal input[name="status"]');
-            let selectedStatus = 'aktif';
-
-            statusRadios.forEach(radio => {
-                if (radio.checked) {
-                    selectedStatus = radio.value;
-                    console.log('Radio button checked:', radio.id, 'value:', radio.value);
-                }
-            });
-
-            const data = {
-                type: currentEditType,
-                id: currentEditId,
-                nama: formData.get('nama'),
-                email: formData.get('email'),
-                status: selectedStatus
-            };
-
-            if (currentEditType === 'guru') {
-                data.mata_pelajaran = formData.get('mata_pelajaran');
-                data.nip = formData.get('nip');
-            } else if (currentEditType === 'siswa') {
-                data.kelas = formData.get('kelas');
-                data.nisn = formData.get('nisn');
-            } else if (currentEditType === 'orangtua') {
-                const selectedSiswa = Array.from(document.querySelectorAll('#editStudentList input:checked'))
-                    .map(checkbox => checkbox.value);
-                data.siswa_ids = selectedSiswa;
-            }
-
             try {
+                const form = document.getElementById('editUserForm');
+                if (!form || !currentEditType || !currentEditId) {
+                    showNotification('Data tidak valid', 'error');
+                    return;
+                }
+
+                const formData = new FormData(form);
+                const statusRadios = document.querySelectorAll('#editUserModal input[name="status"]');
+                let selectedStatus = 'aktif';
+
+                statusRadios.forEach(radio => {
+                    if (radio.checked) {
+                        selectedStatus = radio.value;
+                    }
+                });
+
+                const data = {
+                    type: currentEditType,
+                    id: currentEditId,
+                    nama: formData.get('nama') || '',
+                    email: formData.get('email') || '',
+                    status: selectedStatus
+                };
+
+                if (currentEditType === 'guru') {
+                    data.mata_pelajaran = formData.get('mata_pelajaran') || '';
+                    data.nip = formData.get('nip') || '';
+                } else if (currentEditType === 'siswa') {
+                    data.kelas = formData.get('kelas') || '';
+                    data.nisn = formData.get('nisn') || '';
+                } else if (currentEditType === 'orangtua') {
+                    const selectedSiswa = Array.from(document.querySelectorAll('#editStudentList input:checked'))
+                        .map(checkbox => checkbox.value)
+                        .filter(value => value);
+                    data.siswa_ids = selectedSiswa;
+                }
+
                 const response = await fetch('/users/edit/', {
                     method: 'POST',
                     headers: {
@@ -1064,42 +1017,49 @@
                     body: JSON.stringify(data)
                 });
 
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
                 const result = await response.json();
-                console.log('Response dari server:', result);
 
                 if (result.success) {
                     showNotification('Data berhasil diperbarui!', 'success');
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('editUserModal'));
-                    modal.hide();
+                    closeModal('editUserModal');
                     setTimeout(() => {
                         location.reload();
                     }, 1500);
                 } else {
-                    showNotification('Gagal memperbarui data: ' + result.message, 'error');
+                    showNotification('Gagal memperbarui data: ' + (result.message || 'Unknown error'), 'error');
                 }
             } catch (error) {
-                console.error('Error updating user:', error);
-                showNotification('Terjadi kesalahan saat memperbarui data', 'error');
+                showNotification('Terjadi kesalahan saat memperbarui data: ' + error.message, 'error');
             }
         }
 
-        document.getElementById('saveUserBtn').addEventListener('click', async function () {
-            const form = document.getElementById('addUserForm');
-            if (form.checkValidity()) {
-                await saveNewUser();
-            } else {
-                form.reportValidity();
-            }
-        });
+        const saveUserBtn = document.getElementById('saveUserBtn');
+        if (saveUserBtn) {
+            saveUserBtn.addEventListener('click', function () {
+                const form = document.getElementById('addUserForm');
+                if (form && form.checkValidity()) {
+                    saveNewUser();
+                } else if (form) {
+                    form.reportValidity();
+                }
+            });
+        }
 
-        document.getElementById('updateUserBtn').addEventListener('click', async function () {
-            const form = document.getElementById('editUserForm');
-            if (form.checkValidity()) {
-                await updateUser();
-            } else {
-                form.reportValidity();
-            }
-        });
+        const updateUserBtn = document.getElementById('updateUserBtn');
+        if (updateUserBtn) {
+            updateUserBtn.addEventListener('click', function () {
+                const form = document.getElementById('editUserForm');
+                if (form && form.checkValidity()) {
+                    updateUser();
+                } else if (form) {
+                    form.reportValidity();
+                }
+            });
+        }
 
         function getCSRFToken() {
             const name = 'csrftoken';
@@ -1122,13 +1082,11 @@
             studentSearch.addEventListener('input', function () {
                 const searchTerm = this.value.toLowerCase();
                 const studentItems = document.querySelectorAll('.student-item');
-
                 studentItems.forEach(item => {
-                    const label = item.querySelector('.form-check-label').textContent.toLowerCase();
-                    if (label.includes(searchTerm)) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
+                    const label = item.querySelector('.form-check-label');
+                    if (label) {
+                        const text = label.textContent.toLowerCase();
+                        item.style.display = text.includes(searchTerm) ? 'block' : 'none';
                     }
                 });
             });
@@ -1139,13 +1097,11 @@
             editStudentSearch.addEventListener('input', function () {
                 const searchTerm = this.value.toLowerCase();
                 const studentItems = document.querySelectorAll('#editStudentList .student-item');
-
                 studentItems.forEach(item => {
-                    const label = item.querySelector('.form-check-label').textContent.toLowerCase();
-                    if (label.includes(searchTerm)) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
+                    const label = item.querySelector('.form-check-label');
+                    if (label) {
+                        const text = label.textContent.toLowerCase();
+                        item.style.display = text.includes(searchTerm) ? 'block' : 'none';
                     }
                 });
             });
@@ -1170,45 +1126,149 @@
             });
         });
 
-        function cleanupModalBackdrop() {
-            const backdrops = document.querySelectorAll('.modal-backdrop');
-            backdrops.forEach(backdrop => backdrop.remove());
-
-            document.body.classList.remove('modal-open');
-            document.body.style.overflow = '';
-            document.body.style.paddingRight = '';
-        }
-
-        document.querySelectorAll('.custom-cancel-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-close, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
                 const modal = this.closest('.modal');
-                const modalInstance = bootstrap.Modal.getInstance(modal);
-                if (modalInstance) {
-                    modalInstance.hide();
+                if (modal) {
+                    const modalInstance = bootstrap.Modal.getInstance(modal);
+                    if (modalInstance) {
+                        modalInstance.hide();
+                    }
                 }
-                setTimeout(cleanupModalBackdrop, 300);
             });
         });
 
-        document.querySelectorAll('.modal .btn-close').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const modal = this.closest('.modal');
-                const modalInstance = bootstrap.Modal.getInstance(modal);
-                if (modalInstance) {
-                    modalInstance.hide();
-                }
-                setTimeout(cleanupModalBackdrop, 300);
-            });
-        });
-
-        // Event listener untuk cleanup saat modal ditutup
         document.querySelectorAll('.modal').forEach(modal => {
             modal.addEventListener('hidden.bs.modal', function () {
-                cleanupModalBackdrop();
+                const backdrop = document.querySelector('.modal-backdrop');
+                if (backdrop) {
+                    backdrop.remove();
+                }
+                document.body.classList.remove('modal-open');
+                document.body.style.overflow = '';
+                document.body.style.paddingRight = '';
             });
         });
     });
-
 </script>
+
+<style>
+    .custom-notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 300px;
+        max-width: 400px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease-out;
+        overflow: hidden;
+    }
+
+    .custom-notification.success {
+        background: #d1fae5;
+        border: 1px solid #10b981;
+        color: #065f46;
+    }
+
+    .custom-notification.error {
+        background: #fee2e2;
+        border: 1px solid #ef4444;
+        color: #7f1d1d;
+    }
+
+    .custom-notification.warning {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+    }
+
+    .notification-content {
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .notification-icon {
+        font-size: 20px;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    .notification-message {
+        flex: 1;
+        font-weight: 500;
+    }
+
+    .notification-close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+        flex-shrink: 0;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .notification-close:hover {
+        opacity: 1;
+    }
+
+    .student-list-container {
+        border: 1px solid #e5e5e5;
+        border-radius: 4px;
+        padding: 10px;
+        background: #fafafa;
+    }
+
+    .student-item {
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f0f0;
+        margin-bottom: 0;
+    }
+
+    .student-item:last-child {
+        border-bottom: none;
+    }
+
+    .form-check-input {
+        margin-right: 8px;
+    }
+
+    .form-check-label {
+        cursor: pointer;
+    }
+
+    .btn-close {
+        background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23666'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+        border: none;
+        border-radius: 50%;
+        opacity: 0.7;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        transition: all 0.3s ease;
+    }
+
+    .btn-close:hover {
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.1);
+        transform: scale(1.1);
+    }
+
+    .btn-close:focus {
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        outline: none;
+    }
+</style>
 
 {% endblock %}

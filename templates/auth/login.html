@@ -6,74 +6,346 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - EduLearn</title>
-    <link rel="stylesheet" href="{% static 'assets/css/login.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'assets/vendors/mdi/css/materialdesignicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/feather/feather.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/base/vendor.bundle.base.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <style>
+        .auth-form-transparent {
+            background: transparent !important;
+        }
+
+        .brand-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-logo img {
+            height: 60px;
+        }
+
+        .login-half-bg {
+            position: relative;
+        }
+
+        .login-half-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .auth-form-btn {
+            padding: 12px !important;
+            font-weight: 600 !important;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c2c2c;
+        }
+
+        .input-group-text {
+            background-color: transparent !important;
+            border-right: 0 !important;
+            padding-right: 8px !important;
+        }
+
+        .form-control {
+            border-left: 0 !important;
+            padding-left: 8px !important;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #764ba2;
+        }
+
+        .auth-link {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            z-index: 10;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .password-input-container {
+            position: relative;
+        }
+
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear,
+        input[type="password"]::-webkit-contacts-auto-fill-button,
+        input[type="password"]::-webkit-credentials-auto-fill-button {
+            display: none !important;
+        }
+
+        input[type="text"]::-ms-reveal,
+        input[type="text"]::-ms-clear {
+            display: none !important;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .custom-modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .custom-modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .custom-modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .custom-form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e5e5e5;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .custom-form-control:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 2px rgba(118, 75, 162, 0.2);
+        }
+
+        .custom-form-control[type="password"]::-ms-reveal,
+        .custom-form-control[type="password"]::-ms-clear {
+            display: none !important;
+        }
+
+        .custom-modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .custom-cancel-btn {
+            padding: 10px 20px;
+            border: 1px solid #6c757d;
+            background: white;
+            color: #6c757d;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .custom-save-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .custom-cancel-btn:hover {
+            background: #f8f9fa;
+        }
+
+        .custom-save-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            z-index: 1060;
+            max-width: 400px;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .notification.success {
+            background: #28a745;
+        }
+
+        .notification.error {
+            background: #dc3545;
+        }
+
+        .notification-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .bg_kanan {
+            background-image: url("{% static 'assets/images/bg_login.jpg' %}") !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+
+        .login-half-bg.bg_kanan {
+            background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.4) 100%), url("{% static 'assets/images/bg_login.jpg' %}") !important;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <div class="container">
-        <div class="left-side">
-            <div class="left-content">
-                <div class="icon-box">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
+    <div class="container-scroller">
+        <div class="container-fluid page-body-wrapper full-page-wrapper">
+            <div class="content-wrapper d-flex align-items-stretch auth auth-img-bg">
+                <div class="row flex-grow">
+                    <div class="col-lg-6 d-flex align-items-center justify-content-center">
+                        <div class="auth-form-transparent text-left p-3">
+                            <div class="brand-logo">
+                                <h2 class="text-primary">EduLearn</h2>
+                            </div>
+                            <h4>Selamat Datang!</h4>
+                            <h6 class="font-weight-light">Senang bertemu dengan Anda lagi!</h6>
+
+                            <form class="pt-3" id="loginForm">
+                                <div class="form-group">
+                                    <label for="loginEmail">Email</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend bg-transparent">
+                                            <span class="input-group-text bg-transparent border-right-0">
+                                                <i class="mdi mdi-email-outline text-primary"></i>
+                                            </span>
+                                        </div>
+                                        <input type="email" class="form-control form-control-lg border-left-0"
+                                            id="loginEmail" placeholder="nama@email.com" required autocomplete="email">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="loginPassword">Password</label>
+                                    <div class="input-group password-input-container">
+                                        <div class="input-group-prepend bg-transparent">
+                                            <span class="input-group-text bg-transparent border-right-0">
+                                                <i class="mdi mdi-lock-outline text-primary"></i>
+                                            </span>
+                                        </div>
+                                        <input type="password" class="form-control form-control-lg border-left-0"
+                                            id="loginPassword" placeholder="Password" required
+                                            autocomplete="current-password">
+                                        <button type="button" class="password-toggle"
+                                            onclick="togglePassword('loginPassword', this)">
+                                            <i class="mdi mdi-eye-outline"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="my-2 d-flex justify-content-end align-items-center">
+                                    <a href="#" class="auth-link text-black" onclick="openResetModal()">Lupa
+                                        password?</a>
+                                </div>
+
+                                <div class="my-3">
+                                    <button type="submit"
+                                        class="btn btn-block btn-info btn-lg font-weight-medium auth-form-btn">
+                                        MASUK
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 login-half-bg d-flex flex-row bg_kanan">
+                        <div class="flex-grow align-self-end text-center text-white p-4"
+                            style="position: relative; z-index: 10;">
+                            <h3 class="mb-3">Platform Belajar Terbaik</h3>
+                            <p class="font-weight-medium">Masuk ke akun Anda dan nikmati berbagai fitur menarik yang
+                                telah kami siapkan untuk Anda.</p>
+                            <p class="text-white font-weight-medium mt-4">Copyright &copy; 2024 EduLearn. All rights
+                                reserved.</p>
+                        </div>
+                    </div>
                 </div>
-                <h1>Selamat Datang!</h1>
-                <p>Masuk ke akun Anda dan nikmati berbagai fitur menarik yang telah kami siapkan untuk Anda.</p>
-            </div>
-        </div>
-
-        <div class="right-side">
-            <div class="form-container">
-                <form id="loginForm">
-                    <div class="form-header">
-                        <h2>Masuk</h2>
-                        <p>Masukkan kredensial Anda untuk melanjutkan</p>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="loginEmail">Email</label>
-                        <div class="input-wrapper">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                            <input type="email" id="loginEmail" placeholder="nama@email.com" required
-                                autocomplete="email">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="loginPassword">Password</label>
-                        <div class="input-wrapper password-input-container">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                            </svg>
-                            <input type="password" id="loginPassword" placeholder="Masukkan password" required
-                                autocomplete="current-password">
-                            <button type="button" class="password-toggle"
-                                onclick="togglePassword('loginPassword', this)">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="submit-btn">Masuk</button>
-
-                    <div class="switch-mode">
-                        Lupa password? <a onclick="openResetModal()">Reset di sini</a>
-                    </div>
-                </form>
             </div>
         </div>
     </div>
@@ -94,37 +366,23 @@
 
                     <div class="modal-form-group">
                         <label for="newPassword">Password Baru</label>
-                        <div class="password-input-container" style="position: relative;">
+                        <div class="password-input-container">
                             <input type="password" id="newPassword" class="custom-form-control"
                                 placeholder="Masukkan password baru" required autocomplete="new-password">
-                            <button type="button" class="password-toggle" onclick="togglePassword('newPassword', this)"
-                                style="right: 15px; top: 50%; transform: translateY(-50%);">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                </svg>
+                            <button type="button" class="password-toggle" onclick="togglePassword('newPassword', this)">
+                                <i class="mdi mdi-eye-outline"></i>
                             </button>
                         </div>
                     </div>
 
                     <div class="modal-form-group">
                         <label for="confirmNewPassword">Konfirmasi Password Baru</label>
-                        <div class="password-input-container" style="position: relative;">
+                        <div class="password-input-container">
                             <input type="password" id="confirmNewPassword" class="custom-form-control"
                                 placeholder="Konfirmasi password baru" required autocomplete="new-password">
                             <button type="button" class="password-toggle"
-                                onclick="togglePassword('confirmNewPassword', this)"
-                                style="right: 15px; top: 50%; transform: translateY(-50%);">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-                                    viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                </svg>
+                                onclick="togglePassword('confirmNewPassword', this)">
+                                <i class="mdi mdi-eye-outline"></i>
                             </button>
                         </div>
                     </div>
@@ -137,25 +395,24 @@
         </div>
     </div>
 
+    <script src="{% static 'assets/vendors/base/vendor.bundle.base.js' %}"></script>
+    <script src="{% static 'assets/js/off-canvas.js' %}"></script>
+    <script src="{% static 'assets/js/hoverable-collapse.js' %}"></script>
+    <script src="{% static 'assets/js/template.js' %}"></script>
+
     <script>
         function togglePassword(inputId, toggleElement) {
             const input = document.getElementById(inputId);
-            const icon = toggleElement.querySelector('svg');
+            const icon = toggleElement.querySelector('i');
 
             if (input.type === 'password') {
                 input.type = 'text';
-                icon.innerHTML = `
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                `;
+                icon.classList.remove('mdi-eye-outline');
+                icon.classList.add('mdi-eye-off-outline');
             } else {
                 input.type = 'password';
-                icon.innerHTML = `
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                `;
+                icon.classList.remove('mdi-eye-off-outline');
+                icon.classList.add('mdi-eye-outline');
             }
         }
 
@@ -238,7 +495,7 @@
 
             const email = document.getElementById('loginEmail').value;
             const password = document.getElementById('loginPassword').value;
-            const submitBtn = this.querySelector('.submit-btn');
+            const submitBtn = this.querySelector('.submit-btn') || this.querySelector('.auth-form-btn');
 
             if (!email || !password) {
                 showNotification('error', 'Harap isi email dan password');
@@ -309,25 +566,15 @@
             notification.innerHTML = `
                 <div class="notification-content">
                     <span class="notification-message">${message}</span>
-                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                    <button class="notification-close">&times;</button>
                 </div>
             `;
 
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                background: ${type === 'success' ? '#10b981' : '#ef4444'};
-                color: white;
-                padding: 12px 20px;
-                border-radius: 8px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                z-index: 10000;
-                max-width: 400px;
-                animation: slideInRight 0.3s ease-out;
-            `;
-
             document.body.appendChild(notification);
+
+            notification.querySelector('.notification-close').addEventListener('click', function () {
+                notification.remove();
+            });
 
             setTimeout(() => {
                 if (notification.parentElement) {
@@ -347,42 +594,6 @@
                 closeResetModal();
             }
         });
-
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideInRight {
-                from {
-                    transform: translateX(100%);
-                    opacity: 0;
-                }
-                to {
-                    transform: translateX(0);
-                    opacity: 1;
-                }
-            }
-            
-            .notification-close {
-                background: none;
-                border: none;
-                color: white;
-                font-size: 18px;
-                cursor: pointer;
-                margin-left: 10px;
-                padding: 0;
-                width: 20px;
-                height: 20px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            
-            .notification-content {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-            }
-        `;
-        document.head.appendChild(style);
     </script>
 </body>
 

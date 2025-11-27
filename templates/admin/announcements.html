@@ -3,34 +3,42 @@
 {% block title %}Pengumuman - EduLearn{% endblock %}
 
 {% block content %}
-
-<main class="dashboard-content">
-    <div class="page-header d-flex justify-content-between align-items-center mb-4">
-        <div class="page-title">
-            <h1>Pengumuman</h1>
-            <p>Kelola dan kirim pengumuman ke pengguna</p>
+<div class="content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <h4 class="page-title mb-2" style="font-weight: bold;">Pengumuman</h4>
+                <p class="card-description">Kelola dan kirim pengumuman ke pengguna</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div></div>
+                <button class="btn btn-primary btn-icon-text" data-bs-toggle="modal"
+                    data-bs-target="#createAnnouncementModal">
+                    <i class="mdi mdi-plus-circle-outline btn-icon-prepend"></i>
+                    Buat Pengumuman
+                </button>
+            </div>
         </div>
-        <button class="btn btn-primary fs-6 custom-primary-btn" data-bs-toggle="modal"
-            data-bs-target="#createAnnouncementModal">
-            <i class="bi bi-plus-circle me-2"></i>Buat Pengumuman
-        </button>
     </div>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <div class="input-group custom-search-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input type="text" class="form-control" id="searchInput"
-                            placeholder="Cari berdasarkan judul, konten, atau target penerima..."
-                            value="{{ search_query }}">
+    <div class="row">
+        <div class="col-12 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group mb-4">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-transparent">
+                                    <i class="mdi mdi-magnify"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" id="searchInput"
+                                placeholder="Cari berdasarkan judul, konten, atau target penerima..."
+                                value="{{ search_query }}">
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-6 d-flex justify-content-end">
-                    <div class="btn-group">
+
+                    <div class="btn-group mb-4" role="group">
                         <a href="?{% if search_query %}search={{ search_query }}&{% endif %}page=1"
                             class="btn btn-outline-primary {% if status_filter == 'semua' %}active{% endif %}">Semua</a>
                         <a href="?{% if search_query %}search={{ search_query }}&{% endif %}status=aktif&page=1"
@@ -38,188 +46,192 @@
                         <a href="?{% if search_query %}search={{ search_query }}&{% endif %}status=nonaktif&page=1"
                             class="btn btn-outline-primary {% if status_filter == 'nonaktif' %}active{% endif %}">Draft</a>
                     </div>
-                </div>
-            </div>
 
-            <div class="announcement-list" id="announcementList">
-                {% if pengumuman_data %}
-                {% for pengumuman in pengumuman_data %}
-                <div class="announcement-item card mb-4 announcement-row">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="flex-grow-1">
-                                <div class="d-flex align-items-center mb-2">
-                                    <h5 class="card-title text-primary mb-0 me-3 announcement-title">{{ pengumuman.judul }}</h5>
-                                    {% if pengumuman.status == 'aktif' %}
-                                    <span class="badge bg-active small">Aktif</span>
-                                    {% else %}
-                                    <span class="badge bg-warning small">Draft</span>
-                                    {% endif %}
+                    <div class="announcement-list" id="announcementList">
+                        {% if pengumuman_data %}
+                        {% for pengumuman in pengumuman_data %}
+                        <div class="announcement-item card mb-4 announcement-row">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <h5 class="card-title text-primary mb-0 me-3 announcement-title">{{ pengumuman.judul }}</h5>
+                                            {% if pengumuman.status == 'aktif' %}
+                                            <label class="badge badge-success">Aktif</label>
+                                            {% else %}
+                                            <label class="badge badge-warning">Draft</label>
+                                            {% endif %}
+                                        </div>
+                                        <div class="announcement-meta mb-2">
+                                            <span class="badge badge-light text-primary me-2 announcement-date">
+                                                <i class="mdi mdi-calendar me-1"></i>{{ pengumuman.tanggal|date:"d M Y" }}
+                                            </span>
+                                            <span class="badge badge-light text-primary me-2 announcement-target">
+                                                <i class="mdi mdi-account-multiple me-1"></i>
+                                                {% if pengumuman.target == 'semua' %}Semua Pengguna
+                                                {% elif pengumuman.target == 'siswa' %}Semua Siswa
+                                                {% elif pengumuman.target == 'guru' %}Semua Guru{% endif %}
+                                            </span>
+                                            <span class="badge badge-light text-primary announcement-views">
+                                                <i class="mdi mdi-eye me-1"></i>Dilihat {{ pengumuman.dilihat }}x
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="announcement-meta mb-2">
-                                    <span class="badge bg-light text-primary me-2 announcement-date">
-                                        <i class="bi bi-calendar me-1"></i>{{ pengumuman.tanggal|date:"d M Y" }}
-                                    </span>
-                                    <span class="badge bg-light text-primary me-2 announcement-target">
-                                        <i class="bi bi-people me-1"></i>
-                                        {% if pengumuman.target == 'semua' %}Semua Pengguna
-                                        {% elif pengumuman.target == 'siswa' %}Semua Siswa
-                                        {% elif pengumuman.target == 'guru' %}Semua Guru{% endif %}
-                                    </span>
-                                    <span class="badge bg-light text-primary announcement-views">
-                                        <i class="bi bi-eye me-1"></i>Dilihat {{ pengumuman.dilihat }}x
-                                    </span>
+                                <p class="card-text mb-3 announcement-content">
+                                    {{ pengumuman.konten|truncatewords:30 }}
+                                </p>
+                                <div class="announcement-footer">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                                        <small class="text-muted announcement-author">
+                                            <i class="mdi mdi-clock me-1"></i>{{ pengumuman.dibuat_pada|timesince }}
+                                            yang lalu •
+                                            <i class="mdi mdi-account me-1 ms-2"></i>Oleh: {{ pengumuman.dibuat_oleh.username }}
+                                        </small>
+                                        <div class="announcement-actions mt-2 mt-md-0">
+                                            <button
+                                                class="btn btn-outline-primary btn-sm mr-2 custom-edit-announcement-btn"
+                                                data-bs-toggle="modal" data-bs-target="#editAnnouncementModal"
+                                                data-announcement-id="{{ pengumuman.id }}">
+                                                <i class="mdi mdi-pencil me-1"></i>Edit
+                                            </button>
+                                            <button
+                                                class="btn btn-outline-secondary btn-sm mr-2 custom-view-announcement-btn"
+                                                data-bs-toggle="modal" data-bs-target="#viewAnnouncementModal"
+                                                data-announcement-id="{{ pengumuman.id }}">
+                                                <i class="mdi mdi-eye me-1"></i>Preview
+                                            </button>
+                                            <button class="btn btn-outline-danger btn-sm custom-delete-announcement-btn"
+                                                data-bs-toggle="modal" data-bs-target="#deleteAnnouncementModal"
+                                                data-announcement-id="{{ pengumuman.id }}"
+                                                data-announcement-title="{{ pengumuman.judul }}"
+                                                data-announcement-date="{{ pengumuman.tanggal|date:'Y-m-d' }}">
+                                                <i class="mdi mdi-delete me-1"></i>Hapus
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <p class="card-text mb-3 announcement-content">
-                            {{ pengumuman.konten|truncatewords:30 }}
-                        </p>
-                        <div class="announcement-footer">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap">
-                                <small class="text-muted announcement-author">
-                                    <i class="bi bi-clock me-1"></i>{{ pengumuman.dibuat_pada|timesince }} yang lalu •
-                                    <i class="bi bi-person me-1 ms-2"></i>Oleh: {{ pengumuman.dibuat_oleh.username }}
-                                </small>
-                                <div class="announcement-actions mt-2 mt-md-0">
-                                    <button class="btn btn-sm btn-outline-primary me-1 custom-edit-announcement-btn"
-                                        data-announcement-id="{{ pengumuman.id }}">
-                                        <i class="bi bi-pencil me-1"></i>Edit
-                                    </button>
-                                    <button class="btn btn-sm btn-outline-secondary me-1 custom-view-announcement-btn"
-                                        data-announcement-id="{{ pengumuman.id }}">
-                                        <i class="bi bi-eye me-1"></i>Preview
-                                    </button>
-                                    <button class="btn btn-sm btn-outline-danger custom-delete-announcement-btn"
-                                        data-announcement-id="{{ pengumuman.id }}"
-                                        data-announcement-title="{{ pengumuman.judul }}"
-                                        data-announcement-date="{{ pengumuman.tanggal|date:'Y-m-d' }}">
-                                        <i class="bi bi-trash me-1"></i>Hapus
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-                {% else %}
-                <div class="text-center py-5">
-                    <div class="mb-4">
-                        <i class="bi bi-megaphone text-muted" style="font-size: 4rem;"></i>
-                    </div>
-                    <h5 class="text-muted">Belum ada pengumuman</h5>
-                    <p class="text-muted">Mulai dengan membuat pengumuman pertama Anda</p>
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createAnnouncementModal">
-                        <i class="bi bi-plus-circle me-2"></i>Buat Pengumuman
-                    </button>
-                </div>
-                {% endif %}
-            </div>
-
-            {% if pengumuman_data.has_other_pages %}
-            <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
-                <div class="text-muted small mb-2 mb-md-0">
-                    Menampilkan {{ pengumuman_data.start_index }}-{{ pengumuman_data.end_index }} dari {{ pengumuman_data.paginator.count }} pengumuman
-                </div>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination custom-pagination mb-0">
-                        {% if pengumuman_data.has_previous %}
-                        <li class="page-item">
-                            <a class="page-link"
-                                href="?page={{ pengumuman_data.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}">
-                                <i class="bi bi-chevron-left"></i>
-                            </a>
-                        </li>
-                        {% else %}
-                        <li class="page-item disabled">
-                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
-                                <i class="bi bi-chevron-left"></i>
-                            </a>
-                        </li>
-                        {% endif %}
-
-                        {% for i in pengumuman_data.paginator.page_range %}
-                        {% if pengumuman_data.number == i %}
-                        <li class="page-item active"><a class="page-link" href="#">{{ i }}</a></li>
-                        {% else %}
-                        <li class="page-item">
-                            <a class="page-link"
-                                href="?page={{ i }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}">
-                                {{ i }}
-                            </a>
-                        </li>
-                        {% endif %}
                         {% endfor %}
-
-                        {% if pengumuman_data.has_next %}
-                        <li class="page-item">
-                            <a class="page-link"
-                                href="?page={{ pengumuman_data.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}">
-                                <i class="bi bi-chevron-right"></i>
-                            </a>
-                        </li>
                         {% else %}
-                        <li class="page-item disabled">
-                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
-                                <i class="bi bi-chevron-right"></i>
-                            </a>
-                        </li>
+                        <div class="text-center py-5">
+                            <div class="mb-4">
+                                <i class="mdi mdi-megaphone text-muted" style="font-size: 4rem;"></i>
+                            </div>
+                            <h5 class="text-muted">Belum ada pengumuman</h5>
+                            <p class="text-muted">Mulai dengan membuat pengumuman pertama Anda</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#createAnnouncementModal">
+                                <i class="mdi mdi-plus-circle me-2"></i>Buat Pengumuman
+                            </button>
+                        </div>
                         {% endif %}
-                    </ul>
-                </nav>
+                    </div>
+
+                    {% if pengumuman_data.has_other_pages %}
+                    <nav class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            {% if pengumuman_data.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="?page={{ pengumuman_data.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}">
+                                    <i class="mdi mdi-chevron-left"></i>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                    <i class="mdi mdi-chevron-left"></i>
+                                </a>
+                            </li>
+                            {% endif %}
+
+                            {% for i in pengumuman_data.paginator.page_range %}
+                            {% if pengumuman_data.number == i %}
+                            <li class="page-item active"><a class="page-link" href="#">{{ i }}</a></li>
+                            {% else %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="?page={{ i }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}">
+                                    {{ i }}
+                                </a>
+                            </li>
+                            {% endif %}
+                            {% endfor %}
+
+                            {% if pengumuman_data.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="?page={{ pengumuman_data.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}">
+                                    <i class="mdi mdi-chevron-right"></i>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                    <i class="mdi mdi-chevron-right"></i>
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
+                </div>
             </div>
-            {% endif %}
         </div>
     </div>
-
-</main>
+</div>
 
 <div class="modal fade" id="createAnnouncementModal" tabindex="-1" aria-labelledby="createAnnouncementModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
                 <h5 class="modal-title" id="createAnnouncementModalLabel">
-                    <i class="bi bi-megaphone me-2"></i>Buat Pengumuman Baru
+                    <i class="mdi mdi-megaphone mr-2"></i>Buat Pengumuman Baru
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="createAnnouncementForm">
                 {% csrf_token %}
-                <div class="modal-body custom-modal-body">
-                    <div class="mb-3">
+                <div class="modal-body">
+                    <p class="card-description">Tambahkan pengumuman baru ke sistem</p>
+
+                    <div class="form-group">
                         <label for="announcementTitle" class="form-label">Judul Pengumuman *</label>
-                        <input type="text" class="form-control custom-form-control" id="announcementTitle" name="judul"
-                            required placeholder="Contoh: Libur Semester Genap">
+                        <input type="text" class="form-control" id="announcementTitle" name="judul" required
+                            placeholder="Contoh: Libur Semester Genap">
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="announcementDate" class="form-label">Tanggal *</label>
-                            <input type="date" class="form-control custom-form-control" id="announcementDate"
-                                name="tanggal" required>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="announcementDate" class="form-label">Tanggal *</label>
+                                <input type="date" class="form-control" id="announcementDate" name="tanggal" required>
+                            </div>
                         </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label for="announcementTarget" class="form-label">Target Penerima *</label>
-                            <select class="form-select custom-form-control" id="announcementTarget" name="target"
-                                required>
-                                <option value="" selected disabled>Pilih target penerima</option>
-                                <option value="semua">Semua Pengguna</option>
-                                <option value="siswa">Semua Siswa</option>
-                                <option value="guru">Semua Guru</option>
-                            </select>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="announcementTarget" class="form-label">Target Penerima *</label>
+                                <select class="form-control" id="announcementTarget" name="target" required>
+                                    <option value="" selected disabled>Pilih target penerima</option>
+                                    <option value="semua">Semua Pengguna</option>
+                                    <option value="siswa">Semua Siswa</option>
+                                    <option value="guru">Semua Guru</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label for="announcementContent" class="form-label">Konten Pengumuman *</label>
-                        <textarea class="form-control custom-form-control" id="announcementContent" name="konten"
-                            rows="6" required placeholder="Tulis konten pengumuman di sini..."></textarea>
+                        <textarea class="form-control" id="announcementContent" name="konten" rows="6" required
+                            placeholder="Tulis konten pengumuman di sini..."></textarea>
                         <small class="text-muted">Jelaskan detail pengumuman dengan lengkap dan jelas</small>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label class="form-label">Status *</label>
                         <div>
                             <div class="form-check form-check-inline">
@@ -237,11 +249,10 @@
                             menyimpan sebagai konsep</small>
                     </div>
                 </div>
-                <div class="modal-footer custom-modal-footer">
-                    <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                        data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary custom-save-btn" id="submitAnnouncementBtn">
-                        <i class="bi bi-send me-2"></i>Simpan
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="submitAnnouncementBtn">
+                        <i class="mdi mdi-send me-2"></i>Simpan
                     </button>
                 </div>
             </form>
@@ -251,48 +262,51 @@
 
 <div class="modal fade" id="editAnnouncementModal" tabindex="-1" aria-labelledby="editAnnouncementModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
                 <h5 class="modal-title" id="editAnnouncementModalLabel">
-                    <i class="bi bi-pencil-square me-2"></i>Edit Pengumuman
+                    <i class="mdi mdi-pencil-box mr-2"></i>Edit Pengumuman
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="editAnnouncementForm">
                 <input type="hidden" id="editAnnouncementId">
-                <div class="modal-body custom-modal-body">
-                    <div class="mb-3">
+                <div class="modal-body">
+                    <p class="card-description">Edit data pengumuman</p>
+
+                    <div class="form-group">
                         <label for="editAnnouncementTitle" class="form-label">Judul Pengumuman *</label>
-                        <input type="text" class="form-control custom-form-control" id="editAnnouncementTitle"
-                            name="judul" required>
+                        <input type="text" class="form-control" id="editAnnouncementTitle" name="judul" required>
                     </div>
 
                     <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="editAnnouncementDate" class="form-label">Tanggal *</label>
-                            <input type="date" class="form-control custom-form-control" id="editAnnouncementDate"
-                                name="tanggal" required>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="editAnnouncementDate" class="form-label">Tanggal *</label>
+                                <input type="date" class="form-control" id="editAnnouncementDate" name="tanggal"
+                                    required>
+                            </div>
                         </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label for="editAnnouncementTarget" class="form-label">Target Penerima *</label>
-                            <select class="form-select custom-form-control" id="editAnnouncementTarget" name="target"
-                                required>
-                                <option value="semua">Semua Pengguna</option>
-                                <option value="siswa">Semua Siswa</option>
-                                <option value="guru">Semua Guru</option>
-                            </select>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="editAnnouncementTarget" class="form-label">Target Penerima *</label>
+                                <select class="form-control" id="editAnnouncementTarget" name="target" required>
+                                    <option value="semua">Semua Pengguna</option>
+                                    <option value="siswa">Semua Siswa</option>
+                                    <option value="guru">Semua Guru</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label for="editAnnouncementContent" class="form-label">Konten Pengumuman *</label>
-                        <textarea class="form-control custom-form-control" id="editAnnouncementContent" name="konten"
-                            rows="6" required></textarea>
+                        <textarea class="form-control" id="editAnnouncementContent" name="konten" rows="6"
+                            required></textarea>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label class="form-label">Status *</label>
                         <div>
                             <div class="form-check form-check-inline">
@@ -308,28 +322,27 @@
                         </div>
                     </div>
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <div class="d-flex align-items-center gap-3 flex-wrap">
                             <div class="flex-grow-1">
                                 <small class="text-muted">
-                                    <i class="bi bi-eye me-1"></i>
+                                    <i class="mdi mdi-eye me-1"></i>
                                     <span id="viewCount">0</span> orang telah melihat pengumuman ini
                                 </small>
                             </div>
                             <div>
                                 <small class="text-muted">
-                                    <i class="bi bi-calendar3 me-1"></i>
+                                    <i class="mdi mdi-calendar me-1"></i>
                                     Dibuat: <span id="createdDate">-</span>
                                 </small>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer custom-modal-footer">
-                    <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                        data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary custom-save-btn">
-                        <i class="bi bi-check-lg me-2"></i>Simpan Perubahan
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="updateAnnouncementBtn">
+                        <i class="mdi mdi-check me-2"></i>Simpan Perubahan
                     </button>
                 </div>
             </form>
@@ -339,22 +352,22 @@
 
 <div class="modal fade" id="deleteAnnouncementModal" tabindex="-1" aria-labelledby="deleteAnnouncementModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header border-0">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
                 <h5 class="modal-title text-danger" id="deleteAnnouncementModalLabel">
-                    <i class="bi bi-exclamation-triangle me-2"></i>Konfirmasi Hapus
+                    <i class="mdi mdi-alert-circle-outline mr-2"></i>Konfirmasi Hapus
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body custom-modal-body text-center">
+            <div class="modal-body text-center">
                 <input type="hidden" id="deleteAnnouncementId">
                 <div class="mb-4">
-                    <div class="avatar-initial bg-gradient-danger rounded-circle mx-auto mb-3"
-                        style="width: 60px; height: 60px; line-height: 60px; font-size: 24px;">
-                        <i class="bi bi-megaphone text-white"></i>
+                    <div class="avatar-initial bg-gradient-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                        style="width: 60px; height: 60px; font-weight: 600; color: white; font-size: 20px;">
+                        <i class="mdi mdi-megaphone"></i>
                     </div>
-                    <h5 class="fw-semibold mb-2">Hapus Pengumuman?</h5>
+                    <h5 class="font-weight-bold">Hapus Pengumuman?</h5>
                     <p class="text-muted mb-0">
                         <strong id="deleteAnnouncementTitle"></strong>
                     </p>
@@ -364,11 +377,10 @@
                     Apakah Anda yakin ingin menghapus pengumuman ini? Tindakan ini tidak dapat dibatalkan.
                 </p>
             </div>
-            <div class="modal-footer custom-modal-footer border-0 justify-content-center">
-                <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                    data-bs-dismiss="modal">Batal</button>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
                 <button type="button" class="btn btn-danger" id="confirmDeleteAnnouncementBtn">
-                    <i class="bi bi-trash me-2"></i>Ya, Hapus Pengumuman
+                    <i class="mdi mdi-delete me-2"></i>Ya, Hapus Pengumuman
                 </button>
             </div>
         </div>
@@ -377,17 +389,17 @@
 
 <div class="modal fade" id="viewAnnouncementModal" tabindex="-1" aria-labelledby="viewAnnouncementModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
                 <h5 class="modal-title" id="viewAnnouncementModalLabel">
-                    <i class="bi bi-eye me-2"></i>Detail Pengumuman
+                    <i class="mdi mdi-eye mr-2"></i>Detail Pengumuman
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body custom-modal-body">
+            <div class="modal-body">
                 <div class="announcement-detail">
-                    <h4 class="fw-bold mb-3" id="viewAnnouncementTitle"></h4>
+                    <h4 class="font-weight-bold mb-3" id="viewAnnouncementTitle"></h4>
 
                     <div class="d-flex gap-4 mb-4 flex-wrap">
                         <div>
@@ -396,11 +408,11 @@
                         </div>
                         <div>
                             <small class="text-muted d-block">Target</small>
-                            <span class="badge bg-primary" id="viewAnnouncementTarget"></span>
+                            <span class="badge badge-primary" id="viewAnnouncementTarget"></span>
                         </div>
                         <div>
                             <small class="text-muted d-block">Dilihat</small>
-                            <strong><i class="bi bi-eye me-1"></i><span id="viewAnnouncementViews">0</span>
+                            <strong><i class="mdi mdi-eye me-1"></i><span id="viewAnnouncementViews">0</span>
                                 orang</strong>
                         </div>
                     </div>
@@ -408,7 +420,7 @@
                     <hr>
 
                     <div class="announcement-content">
-                        <h6 class="fw-semibold mb-2">Konten Pengumuman</h6>
+                        <h6 class="font-weight-semibold mb-2">Konten Pengumuman</h6>
                         <p id="viewAnnouncementContent" style="white-space: pre-wrap;"></p>
                     </div>
 
@@ -416,286 +428,52 @@
 
                     <div class="announcement-meta">
                         <small class="text-muted">
-                            <i class="bi bi-person me-1"></i>Dibuat oleh: <span id="viewAnnouncementAuthor"></span>
+                            <i class="mdi mdi-account me-1"></i>Dibuat oleh: <span id="viewAnnouncementAuthor"></span>
                         </small>
                         <br>
                         <small class="text-muted">
-                            <i class="bi bi-calendar3 me-1"></i>Dipublikasikan: <span
+                            <i class="mdi mdi-calendar me-1"></i>Dipublikasikan: <span
                                 id="viewAnnouncementCreated"></span>
                         </small>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer custom-modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
             </div>
         </div>
     </div>
 </div>
 
-<style>
-    .bg-gradient-danger {
-        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-    }
-
-    .announcement-content {
-        background-color: #f8fafc;
-        padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid #667eea;
-    }
-
-    .badge {
-        padding: 0.375rem 0.75rem;
-        font-weight: 500;
-        border-radius: 6px;
-    }
-
-    .custom-notification {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 9999;
-        min-width: 300px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        animation: slideInRight 0.3s ease-out;
-    }
-
-    .custom-notification.success {
-        background-color: #10b981;
-        color: white;
-    }
-
-    .custom-notification.error {
-        background-color: #ef4444;
-        color: white;
-    }
-
-    .custom-notification .notification-content {
-        display: flex;
-        align-items: center;
-        padding: 12px 16px;
-    }
-
-    .custom-notification .notification-icon {
-        margin-right: 10px;
-        font-weight: bold;
-    }
-
-    .custom-notification .notification-message {
-        flex-grow: 1;
-    }
-
-    .custom-notification .notification-close {
-        background: none;
-        border: none;
-        color: inherit;
-        font-size: 18px;
-        cursor: pointer;
-        margin-left: 10px;
-    }
-
-    @keyframes slideInRight {
-        from {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-
-    .announcement-item {
-        border-left: 4px solid #7c3aed;
-        transition: all 0.3s ease;
-    }
-
-    .announcement-item:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 16px rgba(192, 38, 211, 0.15);
-    }
-
-    .announcement-meta .badge {
-        font-size: 12px;
-        font-weight: 500;
-        padding: 4px 8px;
-    }
-
-    .announcement-actions {
-        display: flex;
-        gap: 5px;
-    }
-
-    .custom-search-group {
-        border-radius: 8px;
-        overflow: hidden;
-    }
-
-    .custom-search-group .input-group-text {
-        background: linear-gradient(135deg, #fdf4ff 0%, #faf5ff 100%);
-        border: 1px solid rgba(124, 58, 237, 0.2);
-        border-right: none;
-        color: #7c3aed;
-    }
-
-    .custom-search-group .form-control {
-        border: 1px solid rgba(124, 58, 237, 0.2);
-        border-left: none;
-        background: #fff;
-    }
-
-    .custom-search-group .form-control:focus {
-        box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.1);
-        border-color: rgba(124, 58, 237, 0.4);
-    }
-
-    .btn-group .btn {
-        border-color: rgba(124, 58, 237, 0.2);
-        color: #7c3aed;
-        font-weight: 500;
-        background: white;
-        transition: all 0.3s ease;
-    }
-
-    .btn-group .btn.active {
-        background: linear-gradient(135deg, #c026d3 0%, #7c3aed 100%) !important;
-        border-color: #7c3aed !important;
-        color: white !important;
-    }
-
-    .btn-group .btn:hover:not(.active) {
-        background: rgba(124, 58, 237, 0.1) !important;
-        border-color: rgba(124, 58, 237, 0.4) !important;
-        color: #7c3aed !important;
-    }
-
-    .badge {
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 500;
-        border-radius: 20px;
-    }
-
-    .badge.small {
-        padding: 4px 8px;
-        font-size: 11px;
-    }
-
-    .bg-active {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: white;
-    }
-
-    .bg-inactive {
-        background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
-        color: white;
-    }
-
-    .bg-warning {
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-        color: white;
-    }
-
-    .btn-outline-primary {
-        border-color: rgba(124, 58, 237, 0.2);
-        color: #7c3aed;
-    }
-
-    .btn-outline-primary:hover {
-        background: linear-gradient(135deg, #c026d3 0%, #7c3aed 100%);
-        border-color: #7c3aed;
-        color: white;
-    }
-
-    .btn-outline-secondary {
-        border-color: rgba(107, 114, 128, 0.2);
-        color: #6b7280;
-    }
-
-    .btn-outline-secondary:hover {
-        background: #6b7280;
-        border-color: #6b7280;
-        color: white;
-    }
-
-    .btn-outline-success {
-        border-color: rgba(16, 185, 129, 0.2);
-        color: #10b981;
-    }
-
-    .btn-outline-success:hover {
-        background: #10b981;
-        border-color: #10b981;
-        color: white;
-    }
-
-    .btn-outline-danger {
-        border-color: rgba(239, 68, 68, 0.2);
-        color: #ef4444;
-    }
-
-    .btn-outline-danger:hover {
-        background: #ef4444;
-        border-color: #ef4444;
-        color: white;
-    }
-
-    .dropdown-menu {
-        border: 1px solid rgba(124, 58, 237, 0.1);
-        box-shadow: 0 4px 12px rgba(192, 38, 211, 0.15);
-        border-radius: 8px;
-    }
-
-    .dropdown-item {
-        padding: 8px 16px;
-        font-size: 14px;
-    }
-
-    .dropdown-item:hover {
-        background: rgba(124, 58, 237, 0.1);
-        color: #7c3aed;
-    }
-
-    @media (max-width: 768px) {
-        .announcement-actions {
-            flex-wrap: wrap;
-        }
-
-        .announcement-actions .btn {
-            margin-bottom: 5px;
-        }
-
-        .btn-group {
-            margin-top: 10px;
-            width: 100%;
-        }
-
-        .btn-group .btn {
-            flex: 1;
-        }
-    }
-</style>
-
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        function getCSRFToken() {
-            const name = 'csrftoken';
-            let cookieValue = null;
-            if (document.cookie && document.cookie !== '') {
-                const cookies = document.cookie.split(';');
-                for (let i = 0; i < cookies.length; i++) {
-                    const cookie = cookies[i].trim();
-                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                        break;
-                    }
-                }
+        const searchInput = document.getElementById('searchInput');
+        let currentAnnouncementId = null;
+
+        let createAnnouncementModalInstance = null;
+        let editAnnouncementModalInstance = null;
+        let deleteAnnouncementModalInstance = null;
+        let viewAnnouncementModalInstance = null;
+
+        setTimeout(() => {
+            const createModalElement = document.getElementById('createAnnouncementModal');
+            const editModalElement = document.getElementById('editAnnouncementModal');
+            const deleteModalElement = document.getElementById('deleteAnnouncementModal');
+            const viewModalElement = document.getElementById('viewAnnouncementModal');
+            
+            if (createModalElement) {
+                createAnnouncementModalInstance = new bootstrap.Modal(createModalElement);
             }
-            return cookieValue;
-        }
+            if (editModalElement) {
+                editAnnouncementModalInstance = new bootstrap.Modal(editModalElement);
+            }
+            if (deleteModalElement) {
+                deleteAnnouncementModalInstance = new bootstrap.Modal(deleteModalElement);
+            }
+            if (viewModalElement) {
+                viewAnnouncementModalInstance = new bootstrap.Modal(viewModalElement);
+            }
+        }, 100);
 
         function showNotification(message, type = 'success') {
             const oldNotifications = document.querySelectorAll('.custom-notification');
@@ -703,23 +481,52 @@
 
             const notification = document.createElement('div');
             notification.className = `custom-notification ${type}`;
+
+            let icon = '✓';
+            if (type === 'error') icon = '✗';
+            if (type === 'warning') icon = '⚠';
+
             notification.innerHTML = `
                 <div class="notification-content">
-                    <div class="notification-icon">
-                        ${type === 'success' ? '✓' : type === 'error' ? '✗' : '⚠'}
-                    </div>
+                    <div class="notification-icon">${icon}</div>
                     <div class="notification-message">${message}</div>
-                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                    <button class="notification-close">&times;</button>
                 </div>
             `;
 
             document.body.appendChild(notification);
 
+            notification.style.transform = 'translateX(100%)';
+            notification.style.opacity = '0';
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 10);
+
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', function () {
+                closeNotification(notification);
+            });
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    closeNotification(notification);
+                }
+            }, 4000);
+
+            return notification;
+        }
+
+        function closeNotification(notification) {
+            notification.style.transform = 'translateX(100%)';
+            notification.style.opacity = '0';
+
             setTimeout(() => {
                 if (notification.parentElement) {
                     notification.remove();
                 }
-            }, 4000);
+            }, 300);
         }
 
         function formatDate(dateString) {
@@ -735,8 +542,6 @@
             };
             return labels[target] || target;
         }
-
-        const searchInput = document.getElementById('searchInput');
 
         if (searchInput) {
             searchInput.addEventListener('input', function () {
@@ -772,7 +577,7 @@
                         noResultsDiv.className = 'no-results-message text-center py-5';
                         noResultsDiv.innerHTML = `
                             <div class="mb-4">
-                                <i class="bi bi-search display-4 d-block mb-2 text-muted"></i>
+                                <i class="mdi mdi-magnify display-4 d-block mb-2 text-muted"></i>
                             </div>
                             <h5 class="text-muted">Tidak ada pengumuman yang cocok</h5>
                             <p class="text-muted">Tidak ada pengumuman yang cocok dengan pencarian "${searchTerm}"</p>
@@ -814,12 +619,9 @@
                     if (result.success) {
                         showNotification(result.message || 'Pengumuman berhasil disimpan!', 'success');
 
-                        const modalEl = document.getElementById('createAnnouncementModal');
-                        const modal = bootstrap.Modal.getInstance(modalEl);
-                        if (modal) {
-                            modal.hide();
+                        if (createAnnouncementModalInstance) {
+                            createAnnouncementModalInstance.hide();
                         }
-
                         createAnnouncementForm.reset();
                         document.getElementById('announcementDate').value = today;
 
@@ -840,9 +642,12 @@
             });
         }
 
-        document.querySelectorAll('.custom-edit-announcement-btn').forEach(btn => {
-            btn.addEventListener('click', async function () {
-                const announcementId = this.getAttribute('data-announcement-id');
+        const editAnnouncementModal = document.getElementById('editAnnouncementModal');
+        if (editAnnouncementModal) {
+            editAnnouncementModal.addEventListener('show.bs.modal', async function (event) {
+                const button = event.relatedTarget;
+                const announcementId = button.getAttribute('data-announcement-id');
+                currentAnnouncementId = announcementId;
 
                 try {
                     const response = await fetch(`/announcement/detail/?id=${announcementId}`);
@@ -863,23 +668,31 @@
                         } else {
                             document.getElementById('editStatusNonaktif').checked = true;
                         }
-
-                        const modal = new bootstrap.Modal(document.getElementById('editAnnouncementModal'));
-                        modal.show();
                     } else {
                         showNotification('Gagal memuat data pengumuman', 'error');
+                        if (editAnnouncementModalInstance) {
+                            editAnnouncementModalInstance.hide();
+                        }
                     }
                 } catch (error) {
                     console.error('Error:', error);
                     showNotification('Gagal memuat data pengumuman', 'error');
+                    if (editAnnouncementModalInstance) {
+                        editAnnouncementModalInstance.hide();
+                    }
                 }
             });
-        });
+        }
 
         const editAnnouncementForm = document.getElementById('editAnnouncementForm');
         if (editAnnouncementForm) {
             editAnnouncementForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
+
+                const updateBtn = document.getElementById('updateAnnouncementBtn');
+                const originalText = updateBtn.innerHTML;
+                updateBtn.disabled = true;
+                updateBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
 
                 const announcementId = document.getElementById('editAnnouncementId').value;
                 const status = document.querySelector('input[name="edit_status"]:checked').value;
@@ -906,39 +719,48 @@
                     const result = await response.json();
 
                     if (result.success) {
-                        showNotification(result.message, 'success');
-                        const modal = bootstrap.Modal.getInstance(document.getElementById('editAnnouncementModal'));
-                        modal.hide();
+                        showNotification(result.message || 'Pengumuman berhasil diperbarui!', 'success');
+                        if (editAnnouncementModalInstance) {
+                            editAnnouncementModalInstance.hide();
+                        }
                         setTimeout(() => location.reload(), 1500);
                     } else {
                         showNotification('Gagal: ' + result.message, 'error');
+                        updateBtn.disabled = false;
+                        updateBtn.innerHTML = originalText;
                     }
                 } catch (error) {
                     console.error('Error:', error);
-                    showNotification('Terjadi kesalahan', 'error');
+                    showNotification('Terjadi kesalahan: ' + error.message, 'error');
+                    updateBtn.disabled = false;
+                    updateBtn.innerHTML = originalText;
                 }
             });
         }
 
-        document.querySelectorAll('.custom-delete-announcement-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const announcementId = this.getAttribute('data-announcement-id');
-                const announcementTitle = this.getAttribute('data-announcement-title');
-                const announcementDate = this.getAttribute('data-announcement-date');
+        const deleteAnnouncementModal = document.getElementById('deleteAnnouncementModal');
+        if (deleteAnnouncementModal) {
+            deleteAnnouncementModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const announcementId = button.getAttribute('data-announcement-id');
+                const announcementTitle = button.getAttribute('data-announcement-title');
+                const announcementDate = button.getAttribute('data-announcement-date');
 
                 document.getElementById('deleteAnnouncementId').value = announcementId;
                 document.getElementById('deleteAnnouncementTitle').textContent = announcementTitle;
                 document.getElementById('deleteAnnouncementDate').textContent = formatDate(announcementDate);
-
-                const modal = new bootstrap.Modal(document.getElementById('deleteAnnouncementModal'));
-                modal.show();
             });
-        });
+        }
 
         const confirmDeleteAnnouncementBtn = document.getElementById('confirmDeleteAnnouncementBtn');
         if (confirmDeleteAnnouncementBtn) {
             confirmDeleteAnnouncementBtn.addEventListener('click', async function () {
                 const announcementId = document.getElementById('deleteAnnouncementId').value;
+                const deleteBtn = this;
+                const originalText = deleteBtn.innerHTML;
+                
+                deleteBtn.disabled = true;
+                deleteBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menghapus...';
 
                 try {
                     const response = await fetch('/announcement/delete/', {
@@ -953,23 +775,30 @@
                     const result = await response.json();
 
                     if (result.success) {
-                        showNotification(result.message, 'success');
-                        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteAnnouncementModal'));
-                        modal.hide();
+                        showNotification(result.message || 'Pengumuman berhasil dihapus!', 'success');
+                        if (deleteAnnouncementModalInstance) {
+                            deleteAnnouncementModalInstance.hide();
+                        }
                         setTimeout(() => location.reload(), 1500);
                     } else {
                         showNotification('Gagal: ' + result.message, 'error');
+                        deleteBtn.disabled = false;
+                        deleteBtn.innerHTML = originalText;
                     }
                 } catch (error) {
                     console.error('Error:', error);
-                    showNotification('Terjadi kesalahan', 'error');
+                    showNotification('Terjadi kesalahan: ' + error.message, 'error');
+                    deleteBtn.disabled = false;
+                    deleteBtn.innerHTML = originalText;
                 }
             });
         }
 
-        document.querySelectorAll('.custom-view-announcement-btn').forEach(btn => {
-            btn.addEventListener('click', async function () {
-                const announcementId = this.getAttribute('data-announcement-id');
+        const viewAnnouncementModal = document.getElementById('viewAnnouncementModal');
+        if (viewAnnouncementModal) {
+            viewAnnouncementModal.addEventListener('show.bs.modal', async function (event) {
+                const button = event.relatedTarget;
+                const announcementId = button.getAttribute('data-announcement-id');
 
                 try {
                     const response = await fetch(`/announcement/detail/?id=${announcementId}&preview=true`);
@@ -988,18 +817,21 @@
 
                         updateAnnouncementViewCount(announcementId, data.dilihat);
 
-                        const modal = new bootstrap.Modal(document.getElementById('viewAnnouncementModal'));
-                        modal.show();
-
                     } else {
                         showNotification('Gagal memuat data pengumuman', 'error');
+                        if (viewAnnouncementModalInstance) {
+                            viewAnnouncementModalInstance.hide();
+                        }
                     }
                 } catch (error) {
                     console.error('Error:', error);
                     showNotification('Gagal memuat data pengumuman', 'error');
+                    if (viewAnnouncementModalInstance) {
+                        viewAnnouncementModalInstance.hide();
+                    }
                 }
             });
-        });
+        }
 
         function updateAnnouncementViewCount(announcementId, newViewCount) {
             const buttons = document.querySelectorAll(`[data-announcement-id="${announcementId}"]`);
@@ -1010,15 +842,201 @@
                     const viewBadges = card.querySelectorAll('.announcement-meta .badge');
                     if (viewBadges.length > 0) {
                         const lastBadge = viewBadges[viewBadges.length - 1];
-                        if (lastBadge.innerHTML.includes('bi-eye')) {
-                            lastBadge.innerHTML = `<i class="bi bi-eye me-1"></i>Dilihat ${newViewCount}x`;
-                            console.log('View count updated successfully');
+                        if (lastBadge.innerHTML.includes('mdi-eye')) {
+                            lastBadge.innerHTML = `<i class="mdi mdi-eye me-1"></i>Dilihat ${newViewCount}x`;
                         }
                     }
                 }
             });
         }
+
+        function getCSRFToken() {
+            const name = 'csrftoken';
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        document.querySelectorAll('.btn-close, .btn-secondary[data-bs-dismiss="modal"]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const modal = this.closest('.modal');
+                if (modal) {
+                    if (modal.id === 'createAnnouncementModal' && createAnnouncementModalInstance) {
+                        createAnnouncementModalInstance.hide();
+                    } else if (modal.id === 'editAnnouncementModal' && editAnnouncementModalInstance) {
+                        editAnnouncementModalInstance.hide();
+                    } else if (modal.id === 'deleteAnnouncementModal' && deleteAnnouncementModalInstance) {
+                        deleteAnnouncementModalInstance.hide();
+                    } else if (modal.id === 'viewAnnouncementModal' && viewAnnouncementModalInstance) {
+                        viewAnnouncementModalInstance.hide();
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', function() {
+                const form = this.querySelector('form');
+                if (form) {
+                    form.reset();
+                }
+                
+                const buttons = this.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.disabled = false;
+                    if (btn.id === 'updateAnnouncementBtn') {
+                        btn.innerHTML = '<i class="mdi mdi-check me-2"></i>Simpan Perubahan';
+                    } else if (btn.id === 'confirmDeleteAnnouncementBtn') {
+                        btn.innerHTML = '<i class="mdi mdi-delete me-2"></i>Ya, Hapus Pengumuman';
+                    }
+                });
+            });
+        });
     });
 </script>
+
+<style>
+    .custom-notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 300px;
+        max-width: 400px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease-out;
+        overflow: hidden;
+    }
+
+    .custom-notification.success {
+        background: #d1fae5;
+        border: 1px solid #10b981;
+        color: #065f46;
+    }
+
+    .custom-notification.error {
+        background: #fee2e2;
+        border: 1px solid #ef4444;
+        color: #7f1d1d;
+    }
+
+    .custom-notification.warning {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+    }
+
+    .notification-content {
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .notification-icon {
+        font-size: 20px;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    .notification-message {
+        flex: 1;
+        font-weight: 500;
+    }
+
+    .notification-close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+        flex-shrink: 0;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .notification-close:hover {
+        opacity: 1;
+    }
+
+    .announcement-item {
+        border-left: 4px solid #7c3aed;
+        transition: all 0.3s ease;
+    }
+
+    .announcement-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(192, 38, 211, 0.15);
+    }
+
+    .announcement-meta .badge {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 4px 8px;
+    }
+
+    .announcement-actions {
+        display: flex;
+        gap: 5px;
+    }
+
+    
+    .btn-close {
+        background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23666'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+        border: none;
+        border-radius: 50%;
+        opacity: 0.7;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        transition: all 0.3s ease;
+    }
+
+    .btn-close:hover {
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.1);
+        transform: scale(1.1);
+    }
+
+    .btn-close:focus {
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        outline: none;
+    }
+
+    @media (max-width: 768px) {
+        .announcement-actions {
+            flex-wrap: wrap;
+        }
+
+        .announcement-actions .btn {
+            margin-bottom: 5px;
+        }
+
+        .btn-group {
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+    }
+</style>
 
 {% endblock %}

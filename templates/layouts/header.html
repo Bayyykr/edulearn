@@ -1,127 +1,136 @@
 {% load static %}
-
-<header class="main-header d-flex justify-content-between align-items-center">
-    <div></div>
-    <div class="d-flex align-items-center">
-        <div class="profile-part d-flex align-items-center position-relative">
-            <div class="avatar-profile">
-                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ request.user.first_name }}"
-                    alt="foto-profile">
-            </div>
-            <div class="avatar-name ms-2">
-                <h3 class="mb-0">{{ request.user.first_name }} {{ request.user.last_name }}</h3>
-                <p class="mb-0 text-capitalize">{{ request.user.get_user_type_display }}</p>
-            </div>
-            <i class="bi bi-chevron-down ms-2" id="panah-bawah"></i>
-
-            <div class="profile-dropdown position-absolute top-100 end-0 mt-2" style="display: none;">
-                <div class="dropdown-menu show">
-                    <form method="POST" action="{% url 'logout' %}" class="d-inline">
+<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+        <a class="navbar-brand brand-logo" href="{% url 'dashboard' %}" style="color: white;">
+            <i class="mdi mdi-school mr-2"></i>
+            <span class="fw-bold">EduLearn</span>
+        </a>
+        <a class="navbar-brand brand-logo-mini" style="color: white;" href="{% url 'dashboard' %}">
+            <i class="mdi mdi-school"></i>
+        </a>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" id="sidebarToggleBtn">
+            <span class="icon-menu"></span>
+        </button>
+    </div>
+    <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler align-self-center d-none d-lg-block" type="button" id="sidebarToggleBtnDesktop">
+            <span class="icon-menu"></span>
+        </button>
+        <ul class="navbar-nav navbar-nav-right ml-auto">
+            <li class="nav-item dropdown d-flex">
+                <a class="nav-link count-indicator dropdown-toggle d-flex align-items-center justify-content-center"
+                    id="notificationDropdown" href="#" data-toggle="dropdown">
+                    <i class="icon-cog"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list"
+                    aria-labelledby="notificationDropdown">
+                    <p class="mb-0 font-weight-normal float-left dropdown-header">Settings</p>
+                    <form method="POST" action="{% url 'logout' %}">
                         {% csrf_token %}
-                        <button type="submit" class="dropdown-item text-danger">
-                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                        <button type="submit" class="dropdown-item preview-item"
+                            style="border: none; background: none; width: 100%; text-align: left;">
+                            <i class="icon-inbox"></i> Logout
                         </button>
                     </form>
                 </div>
-            </div>
-        </div>
+            </li>
+        </ul>
     </div>
-</header>
+</nav>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <style>
-    .profile-part {
-        cursor: pointer;
-        padding: 8px 12px;
-        border-radius: 8px;
-        transition: background-color 0.3s ease;
-    }
+.sidebar {
+    transition: all 0.3s ease;
+}
 
-    .profile-part:hover {
-        background-color: rgba(0, 0, 0, 0.05);
+@media (min-width: 992px) {
+    body.sidebar-icon-only .sidebar {
+        width: 70px;
     }
-
-    .profile-dropdown {
-        min-width: 200px;
-        z-index: 1000;
+    
+    body.sidebar-icon-only .sidebar .nav .nav-item .nav-link .menu-title,
+    body.sidebar-icon-only .sidebar .user-profile .user-name,
+    body.sidebar-icon-only .sidebar .user-profile .user-designation {
+        display: none;
     }
-
-    .dropdown-menu {
-        border: 1px solid rgba(0, 0, 0, 0.15);
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        padding: 8px 0;
+    
+    body.sidebar-icon-only .main-panel {
+        width: calc(100% - 70px);
     }
+}
 
-    .dropdown-item {
-        padding: 8px 16px;
-        color: #333;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        transition: background-color 0.2s ease;
-        border: none;
-        background: none;
+@media (max-width: 991px) {
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        z-index: 1050;
+    }
+    
+    .sidebar.active {
+        left: 0;
+    }
+    
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
         width: 100%;
-        text-align: left;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+        display: none;
     }
-
-    .dropdown-item:hover {
-        background-color: #f8f9fa;
-        color: #333;
+    
+    .sidebar-overlay.active {
+        display: block;
     }
-
-    .dropdown-item.text-danger:hover {
-        background-color: #f8d7da;
-        color: #dc3545;
+    
+    .main-panel {
+        width: 100% !important;
     }
-
-    .dropdown-divider {
-        margin: 8px 0;
-        border-top: 1px solid rgba(0, 0, 0, 0.1);
-    }
-
-    .avatar-profile img {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
-
-    .avatar-name h3 {
-        font-size: 1rem;
-        font-weight: 600;
-    }
-
-    .avatar-name p {
-        font-size: 0.875rem;
-        color: #6c757d;
-    }
+}
 </style>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const profilePart = document.querySelector('.profile-part');
-        const dropdown = document.querySelector('.profile-dropdown');
-        const panahBawah = document.getElementById('panah-bawah');
-
-        profilePart.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const isVisible = dropdown.style.display === 'block';
-            dropdown.style.display = isVisible ? 'none' : 'block';
-            panahBawah.classList.toggle('bi-chevron-down', isVisible);
-            panahBawah.classList.toggle('bi-chevron-up', !isVisible);
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleBtnMobile = document.getElementById('sidebarToggleBtn');
+    const toggleBtnDesktop = document.getElementById('sidebarToggleBtnDesktop');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const body = document.body;
+    
+    function toggleSidebar() {
+        if (window.innerWidth <= 991) {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        } else {
+            body.classList.toggle('sidebar-icon-only');
+        }
+    }
+    
+    if (toggleBtnMobile) {
+        toggleBtnMobile.addEventListener('click', toggleSidebar);
+    }
+    
+    if (toggleBtnDesktop) {
+        toggleBtnDesktop.addEventListener('click', toggleSidebar);
+    }
+    
+    if (overlay) {
+        overlay.addEventListener('click', function() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
         });
-
-        document.addEventListener('click', function (e) {
-            if (!profilePart.contains(e.target)) {
-                dropdown.style.display = 'none';
-                panahBawah.classList.add('bi-chevron-down');
-                panahBawah.classList.remove('bi-chevron-up');
-            }
-        });
-
-        dropdown.addEventListener('click', function (e) {
-            e.stopPropagation();
-        });
+    }
+    
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 991) {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        } else {
+            body.classList.remove('sidebar-icon-only');
+        }
     });
+});
 </script>

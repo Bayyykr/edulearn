@@ -3,33 +3,40 @@
 {% block title %}Manajemen Kelas - EduLearn{% endblock %}
 
 {% block content %}
-
-<main class="dashboard-content">
-    <div class="page-header d-flex justify-content-between align-items-center mb-4">
-        <div class="page-title">
-            <h1>Manajemen Kelas</h1>
-            <p>Kelola kelas dan pengaturan guru serta siswa</p>
+<div class="content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header">
+                <h4 class="page-title mb-2" style="font-weight: bold;">Manajemen Kelas</h4>
+                <p class="card-description">Kelola kelas dan pengaturan guru serta siswa</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div></div>
+                <button class="btn btn-primary btn-icon-text" data-bs-toggle="modal" data-bs-target="#createClassModal">
+                    <i class="mdi mdi-plus-circle-outline btn-icon-prepend"></i>
+                    Buat Kelas Baru
+                </button>
+            </div>
         </div>
-        <button class="btn btn-primary fs-6 custom-primary-btn" data-bs-toggle="modal"
-            data-bs-target="#createClassModal">
-            <i class="bi bi-plus-circle me-2"></i>Buat Kelas Baru
-        </button>
     </div>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <div class="input-group custom-search-group">
-                        <span class="input-group-text">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input type="text" class="form-control" id="searchInput"
-                            placeholder="Cari berdasarkan nama kelas, guru, atau tahun ajaran...">
+    <div class="row">
+        <div class="col-12 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group mb-4">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-transparent">
+                                    <i class="mdi mdi-magnify"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" id="searchInput"
+                                placeholder="Cari berdasarkan nama kelas, guru, atau tahun ajaran...">
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-6 d-flex justify-content-end">
-                    <div class="btn-group">
+
+                    <div class="btn-group mb-4" role="group">
                         <a href="?status=semua{% if search_query %}&search={{ search_query }}{% endif %}"
                             class="btn btn-outline-primary {% if status_filter == 'semua' %}active{% endif %}">Semua</a>
                         <a href="?status=aktif{% if search_query %}&search={{ search_query }}{% endif %}"
@@ -37,617 +44,374 @@
                         <a href="?status=nonaktif{% if search_query %}&search={{ search_query }}{% endif %}"
                             class="btn btn-outline-primary {% if status_filter == 'nonaktif' %}active{% endif %}">Nonaktif</a>
                     </div>
-                </div>
-            </div>
 
-            <div class="table-responsive">
-                <table class="table custom-table table-hover mb-0">
-                    <thead>
-                        <tr>
-                            <th>Nama Kelas</th>
-                            <th>Wali Kelas</th>
-                            <th>Jumlah Siswa</th>
-                            <th>Tahun Ajaran</th>
-                            <th>Status</th>
-                            <th class="text-center">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="classTableBody">
-                        {% for kelas in kelas_data %}
-                        <tr class="class-row"> 
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="class-avatar me-3">
-                                        <div class="avatar-initial bg-gradient-primary rounded-circle">
-                                            {{ kelas.nama_kelas|slice:":2" }}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nama Kelas</th>
+                                    <th>Wali Kelas</th>
+                                    <th>Jumlah Siswa</th>
+                                    <th>Tahun Ajaran</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classTableBody">
+                                {% for kelas in kelas_data %}
+                                <tr class="class-row">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="mr-3">
+                                                <div class="avatar-initial bg-gradient-primary rounded-circle d-flex align-items-center justify-content-center"
+                                                    style="width: 40px; height: 40px; font-weight: 600; color: white;">
+                                                    {{ kelas.nama_kelas|slice:":2" }}
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div class="font-weight-bold class-name">{{ kelas.nama_kelas }}</div>
+                                                <small class="text-muted class-description">{{ kelas.deskripsi }}</small>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div>
-                                        <div class="fw-semibold class-name">{{ kelas.nama_kelas }}</div>
-                                        <small class="text-muted class-description">{{ kelas.deskripsi }}</small>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <span class="teacher-name">{{ kelas.guru.nama }}</span>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <i class="bi bi-people me-2 text-primary"></i>
-                                    <span class="fw-semibold">{{ kelas.jumlah_siswa }}</span>
-                                    <small class="text-muted ms-1">/ {{ kelas.kapasitas }} siswa</small>
-                                </div>
-                            </td>
-                            <td class="academic-year">{{ kelas.tahun_ajaran }}</td>
-                            <td>
-                                {% if kelas.status == 'aktif' %}
-                                <span class="badge bg-success">Aktif</span>
-                                {% else %}
-                                <span class="badge bg-secondary">Nonaktif</span>
-                                {% endif %}
-                            </td>
-                            <td class="text-center">
-                                <button class="btn btn-sm btn-light me-1 custom-edit-btn" title="Edit Kelas"
-                                    data-class-id="{{ kelas.id }}">
-                                    <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-light custom-delete-btn" title="Hapus Kelas"
-                                    data-class-id="{{ kelas.id }}" data-class-name="{{ kelas.nama_kelas }}">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="6" class="text-center py-4">
-                                <div class="text-muted">
-                                    <i class="bi bi-inbox display-4 d-block mb-2"></i>
-                                    Tidak ada data kelas
-                                </div>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-
-            {% if kelas_data.has_other_pages %}
-            <nav aria-label="Page navigation" class="mt-4">
-                <ul class="pagination justify-content-center custom-pagination">
-                    {% if kelas_data.has_previous %}
-                    <li class="page-item">
-                        <a class="page-link"
-                            href="?page={{ kelas_data.previous_page_number }}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
-                            <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                        </a>
-                    </li>
-                    {% else %}
-                    <li class="page-item disabled">
-                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
-                            <i class="bi bi-chevron-left me-1"></i>Sebelumnya
-                        </a>
-                    </li>
-                    {% endif %}
-
-                    {% for i in kelas_data.paginator.page_range %}
-                    {% if kelas_data.number == i %}
-                    <li class="page-item active"><span class="page-link">{{ i }}</span></li>
-                    {% else %}
-                    <li class="page-item">
-                        <a class="page-link"
-                            href="?page={{ i }}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
-                            {{ i }}
-                        </a>
-                    </li>
-                    {% endif %}
-                    {% endfor %}
-
-                    {% if kelas_data.has_next %}
-                    <li class="page-item">
-                        <a class="page-link"
-                            href="?page={{ kelas_data.next_page_number }}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
-                            Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                        </a>
-                    </li>
-                    {% else %}
-                    <li class="page-item disabled">
-                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
-                            Selanjutnya<i class="bi bi-chevron-right ms-1"></i>
-                        </a>
-                    </li>
-                    {% endif %}
-                </ul>
-            </nav>
-            {% endif %}
-        </div>
-    </div>
-
-    <div class="modal fade" id="createClassModal" tabindex="-1" aria-labelledby="createClassModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content custom-modal-content">
-                <div class="modal-header custom-modal-header">
-                    <h5 class="modal-title" id="createClassModalLabel">Buat Kelas Baru</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form id="createClassForm" method="POST">
-                    {% csrf_token %}
-                    <div class="modal-body custom-modal-body">
-                        <div class="mb-3">
-                            <label for="className" class="form-label">Nama Kelas *</label>
-                            <input type="text" class="form-control custom-form-control" id="className" name="nama_kelas"
-                                required placeholder="Contoh: 10A">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="classDescription" class="form-label">Deskripsi *</label>
-                            <input type="text" class="form-control custom-form-control" id="classDescription"
-                                name="deskripsi" required placeholder="Contoh: Sains & Matematika">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="academicYear" class="form-label">Tahun Ajaran *</label>
-                            <input type="text" class="form-control custom-form-control" id="academicYear"
-                                name="tahun_ajaran" required placeholder="Contoh: 2024/2025">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="homeroomTeacher" class="form-label">Wali Kelas *</label>
-                            <select class="form-select custom-form-control" id="homeroomTeacher" name="guru_id"
-                                required>
-                                <option value="" selected disabled>Pilih guru</option>
-                                {% for guru in guru_aktif %}
-                                <option value="{{ guru.nip }}">{{ guru.nama }}</option>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="teacher-name">{{ kelas.guru.nama }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <i class="mdi mdi-account-multiple me-2 text-primary"></i>
+                                            <span class="font-weight-bold">{{ kelas.jumlah_siswa }}</span>
+                                            <small class="text-muted ms-1">/ {{ kelas.kapasitas }} siswa</small>
+                                        </div>
+                                    </td>
+                                    <td class="academic-year">{{ kelas.tahun_ajaran }}</td>
+                                    <td>
+                                        {% if kelas.status == 'aktif' %}
+                                        <label class="badge badge-success">Aktif</label>
+                                        {% else %}
+                                        <label class="badge badge-danger">Nonaktif</label>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        <button class="btn btn-outline-primary btn-sm mr-2 custom-edit-btn"
+                                            data-bs-toggle="modal" data-bs-target="#editClassModal"
+                                            data-class-id="{{ kelas.id }}">
+                                            <i class="mdi mdi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm custom-delete-btn"
+                                            data-bs-toggle="modal" data-bs-target="#deleteClassModal"
+                                            data-class-id="{{ kelas.id }}" data-class-name="{{ kelas.nama_kelas }}">
+                                            <i class="mdi mdi-delete"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        <i class="mdi mdi-account-off mdi-48px d-block mb-2"></i>
+                                        Tidak ada data kelas
+                                    </td>
+                                </tr>
                                 {% endfor %}
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="maxCapacity" class="form-label">Kapasitas Maksimal *</label>
-                            <input type="number" class="form-control custom-form-control" id="maxCapacity"
-                                name="kapasitas" required placeholder="Contoh: 35" min="1" max="50">
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="modal-footer custom-modal-footer">
-                        <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                            data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary custom-save-btn" id="submitClassBtn">
-                            Buat Kelas
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 
-    <div class="modal fade" id="editClassModal" tabindex="-1" aria-labelledby="editClassModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content custom-modal-content">
-                <div class="modal-header custom-modal-header">
-                    <h5 class="modal-title" id="editClassModalLabel">Edit Kelas</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form id="editClassForm">
-                    <input type="hidden" id="editClassId">
-                    <div class="modal-body custom-modal-body">
-                        <div class="mb-3">
-                            <label for="editClassName" class="form-label">Nama Kelas *</label>
-                            <input type="text" class="form-control custom-form-control" id="editClassName" required>
-                        </div>
+                    {% if kelas_data.has_other_pages %}
+                    <nav class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            {% if kelas_data.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="?page={{ kelas_data.previous_page_number }}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                    <i class="mdi mdi-chevron-left"></i>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                    <i class="mdi mdi-chevron-left"></i>
+                                </a>
+                            </li>
+                            {% endif %}
 
-                        <div class="mb-3">
-                            <label for="editClassDescription" class="form-label">Deskripsi *</label>
-                            <input type="text" class="form-control custom-form-control" id="editClassDescription"
-                                required>
-                        </div>
+                            {% for i in kelas_data.paginator.page_range %}
+                            {% if kelas_data.number == i %}
+                            <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+                            {% else %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="?page={{ i }}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                    {{ i }}
+                                </a>
+                            </li>
+                            {% endif %}
+                            {% endfor %}
 
-                        <div class="mb-3">
-                            <label for="editAcademicYear" class="form-label">Tahun Ajaran *</label>
-                            <input type="text" class="form-control custom-form-control" id="editAcademicYear" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="editHomeroomTeacher" class="form-label">Wali Kelas *</label>
-                            <select class="form-select custom-form-control" id="editHomeroomTeacher" required>
-                                <option value="" selected disabled>Pilih guru</option>
-                                {% for guru in guru_aktif %}
-                                <option value="{{ guru.nip }}">{{ guru.nama }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="editMaxCapacity" class="form-label">Kapasitas Maksimal *</label>
-                            <input type="number" class="form-control custom-form-control" id="editMaxCapacity" required
-                                min="1" max="50">
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Status *</label>
-                            <div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="status" id="editStatusActive"
-                                        value="aktif" checked>
-                                    <label class="form-check-label" for="editStatusActive">Aktif</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="status" id="editStatusInactive"
-                                        value="nonaktif">
-                                    <label class="form-check-label" for="editStatusInactive">Nonaktif</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer custom-modal-footer">
-                        <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                            data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary custom-save-btn">
-                            Simpan Perubahan
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="deleteClassModal" tabindex="-1" aria-labelledby="deleteClassModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content custom-modal-content">
-                <div class="modal-header custom-modal-header border-0">
-                    <h5 class="modal-title text-danger" id="deleteClassModalLabel">
-                        <i class="bi bi-exclamation-triangle me-2"></i>Konfirmasi Hapus
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body custom-modal-body">
-                    <input type="hidden" id="deleteClassId">
-                    <p class="mb-0">Apakah Anda yakin ingin menghapus kelas <strong id="deleteClassName"></strong>?</p>
-                    <p class="text-muted small mt-2">Tindakan ini tidak dapat dibatalkan.</p>
-                </div>
-                <div class="modal-footer custom-modal-footer border-0">
-                    <button type="button" class="btn btn-outline-secondary custom-cancel-btn"
-                        data-bs-dismiss="modal">Batal</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
-                        <i class="bi bi-trash me-2"></i>Hapus Kelas
-                    </button>
+                            {% if kelas_data.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="?page={{ kelas_data.next_page_number }}{% if status_filter != 'semua' %}&status={{ status_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                    <i class="mdi mdi-chevron-right"></i>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                    <i class="mdi mdi-chevron-right"></i>
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                    {% endif %}
                 </div>
             </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="createAnnouncementModal" tabindex="-1" aria-labelledby="createAnnouncementModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
-                <h5 class="modal-title" id="createAnnouncementModalLabel">
-                    <i class="bi bi-megaphone me-2"></i>Buat Pengumuman Baru
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form id="createAnnouncementForm">
-                {% csrf_token %}
-                <div class="modal-body custom-modal-body">
-                    <div class="mb-3">
-                        <label for="announcementTitle" class="form-label">Judul Pengumuman *</label>
-                        <input type="text" class="form-control custom-form-control" id="announcementTitle" 
-                               name="judul" required placeholder="Contoh: Libur Semester Genap">
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="announcementDate" class="form-label">Tanggal *</label>
-                            <input type="date" class="form-control custom-form-control" id="announcementDate" 
-                                   name="tanggal" required>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label for="announcementTarget" class="form-label">Target Penerima *</label>
-                            <select class="form-select custom-form-control" id="announcementTarget" 
-                                    name="target" required>
-                                <option value="" selected disabled>Pilih target penerima</option>
-                                <option value="semua">Semua Pengguna</option>
-                                <option value="siswa">Semua Siswa</option>
-                                <option value="guru">Semua Guru</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="announcementContent" class="form-label">Konten Pengumuman *</label>
-                        <textarea class="form-control custom-form-control" id="announcementContent" 
-                                  name="konten" rows="6" required 
-                                  placeholder="Tulis konten pengumuman di sini..."></textarea>
-                        <small class="text-muted">Jelaskan detail pengumuman dengan lengkap dan jelas</small>
-                    </div>
-                </div>
-                <div class="modal-footer custom-modal-footer">
-                    <button type="button" class="btn btn-outline-secondary custom-cancel-btn" 
-                            data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary custom-save-btn" id="submitAnnouncementBtn">
-                        <i class="bi bi-send me-2"></i>Publikasikan
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="editAnnouncementModal" tabindex="-1" aria-labelledby="editAnnouncementModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header">
-                <h5 class="modal-title" id="editAnnouncementModalLabel">
-                    <i class="bi bi-pencil-square me-2"></i>Edit Pengumuman
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form id="editAnnouncementForm">
-                <input type="hidden" id="editAnnouncementId">
-                <div class="modal-body custom-modal-body">
-                    <div class="mb-3">
-                        <label for="editAnnouncementTitle" class="form-label">Judul Pengumuman *</label>
-                        <input type="text" class="form-control custom-form-control" id="editAnnouncementTitle" 
-                               name="judul" required>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="editAnnouncementDate" class="form-label">Tanggal *</label>
-                            <input type="date" class="form-control custom-form-control" id="editAnnouncementDate" 
-                                   name="tanggal" required>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label for="editAnnouncementTarget" class="form-label">Target Penerima *</label>
-                            <select class="form-select custom-form-control" id="editAnnouncementTarget" 
-                                    name="target" required>
-                                <option value="semua">Semua Pengguna</option>
-                                <option value="siswa">Semua Siswa</option>
-                                <option value="guru">Semua Guru</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="editAnnouncementContent" class="form-label">Konten Pengumuman *</label>
-                        <textarea class="form-control custom-form-control" id="editAnnouncementContent" 
-                                  name="konten" rows="6" required></textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="flex-grow-1">
-                                <small class="text-muted">
-                                    <i class="bi bi-eye me-1"></i>
-                                    <span id="viewCount">0</span> orang telah melihat pengumuman ini
-                                </small>
-                            </div>
-                            <div>
-                                <small class="text-muted">
-                                    <i class="bi bi-calendar3 me-1"></i>
-                                    Dibuat: <span id="createdDate">-</span>
-                                </small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer custom-modal-footer">
-                    <button type="button" class="btn btn-outline-secondary custom-cancel-btn" 
-                            data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary custom-save-btn">
-                        <i class="bi bi-check-lg me-2"></i>Simpan Perubahan
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="deleteAnnouncementModal" tabindex="-1" aria-labelledby="deleteAnnouncementModalLabel" aria-hidden="true">
+<div class="modal fade" id="createClassModal" tabindex="-1" aria-labelledby="createClassModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content custom-modal-content">
-            <div class="modal-header custom-modal-header border-0">
-                <h5 class="modal-title text-danger" id="deleteAnnouncementModalLabel">
-                    <i class="bi bi-exclamation-triangle me-2"></i>Konfirmasi Hapus
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createClassModalLabel">Buat Kelas Baru</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="createClassForm" method="POST">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <p class="card-description">Tambahkan kelas baru ke sistem</p>
+
+                    <div class="form-group">
+                        <label for="className" class="form-label">Nama Kelas *</label>
+                        <input type="text" class="form-control" id="className" name="nama_kelas" required
+                            placeholder="Contoh: 10A">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classDescription" class="form-label">Deskripsi *</label>
+                        <input type="text" class="form-control" id="classDescription" name="deskripsi" required
+                            placeholder="Contoh: Sains & Matematika">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="academicYear" class="form-label">Tahun Ajaran *</label>
+                        <input type="text" class="form-control" id="academicYear" name="tahun_ajaran" required
+                            placeholder="Contoh: 2024/2025">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="homeroomTeacher" class="form-label">Wali Kelas *</label>
+                        <select class="form-control" id="homeroomTeacher" name="guru_id" required>
+                            <option value="" selected disabled>Pilih guru</option>
+                            {% for guru in guru_aktif %}
+                            <option value="{{ guru.nip }}">{{ guru.nama }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxCapacity" class="form-label">Kapasitas Maksimal *</label>
+                        <input type="number" class="form-control" id="maxCapacity" name="kapasitas" required
+                            placeholder="Contoh: 35" min="1" max="50">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="submitClassBtn">
+                        Buat Kelas
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editClassModal" tabindex="-1" aria-labelledby="editClassModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editClassModalLabel">Edit Kelas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editClassForm">
+                <input type="hidden" id="editClassId">
+                <div class="modal-body">
+                    <p class="card-description">Edit data kelas</p>
+
+                    <div class="form-group">
+                        <label for="editClassName" class="form-label">Nama Kelas *</label>
+                        <input type="text" class="form-control" id="editClassName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editClassDescription" class="form-label">Deskripsi *</label>
+                        <input type="text" class="form-control" id="editClassDescription" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAcademicYear" class="form-label">Tahun Ajaran *</label>
+                        <input type="text" class="form-control" id="editAcademicYear" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editHomeroomTeacher" class="form-label">Wali Kelas *</label>
+                        <select class="form-control" id="editHomeroomTeacher" required>
+                            <option value="" selected disabled>Pilih guru</option>
+                            {% for guru in guru_aktif %}
+                            <option value="{{ guru.nip }}">{{ guru.nama }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editMaxCapacity" class="form-label">Kapasitas Maksimal *</label>
+                        <input type="number" class="form-control" id="editMaxCapacity" required min="1" max="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Status *</label>
+                        <div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="status" id="editStatusActive"
+                                    value="aktif" checked>
+                                <label class="form-check-label" for="editStatusActive">Aktif</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="status" id="editStatusInactive"
+                                    value="nonaktif">
+                                <label class="form-check-label" for="editStatusInactive">Nonaktif</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="updateClassBtn">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteClassModal" tabindex="-1" aria-labelledby="deleteClassModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger" id="deleteClassModalLabel">
+                    <i class="mdi mdi-alert-circle-outline mr-2"></i>Konfirmasi Hapus
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body custom-modal-body text-center">
-                <input type="hidden" id="deleteAnnouncementId">
+            <div class="modal-body text-center">
+                <input type="hidden" id="deleteClassId">
                 <div class="mb-4">
-                    <div class="avatar-initial bg-gradient-danger rounded-circle mx-auto mb-3" 
-                         style="width: 60px; height: 60px; line-height: 60px; font-size: 24px;">
-                        <i class="bi bi-megaphone text-white"></i>
+                    <div class="avatar-initial bg-gradient-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                        style="width: 60px; height: 60px; font-weight: 600; color: white; font-size: 20px;">
+                        <i class="mdi mdi-account-multiple"></i>
                     </div>
-                    <h5 class="fw-semibold mb-2">Hapus Pengumuman?</h5>
-                    <p class="text-muted mb-0">
-                        <strong id="deleteAnnouncementTitle"></strong>
+                    <h5 class="font-weight-bold">Hapus Kelas?</h5>
+                    <p class="text-muted mb-2">
+                        <strong id="deleteClassName"></strong>
                     </p>
-                    <small class="text-muted" id="deleteAnnouncementDate"></small>
                 </div>
                 <p class="text-danger mb-0">
-                    Apakah Anda yakin ingin menghapus pengumuman ini? Tindakan ini tidak dapat dibatalkan.
+                    Apakah Anda yakin ingin menghapus kelas ini? Tindakan ini tidak dapat dibatalkan.
                 </p>
             </div>
-            <div class="modal-footer custom-modal-footer border-0 justify-content-center">
-                <button type="button" class="btn btn-outline-secondary custom-cancel-btn" 
-                        data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-danger" id="confirmDeleteAnnouncementBtn">
-                    <i class="bi bi-trash me-2"></i>Ya, Hapus Pengumuman
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <i class="mdi mdi-delete me-2"></i>Ya, Hapus Kelas
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-</main>
-
-{% block extra_css %}
-<style>
-    .custom-notification {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 9999;
-        min-width: 300px;
-        max-width: 400px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        animation: slideInRight 0.3s ease-out;
-    }
-
-    .custom-notification.success {
-        background: #d1fae5;
-        border: 1px solid #10b981;
-        color: #065f46;
-    }
-
-    .custom-notification.error {
-        background: #fee2e2;
-        border: 1px solid #ef4444;
-        color: #7f1d1d;
-    }
-
-    @keyframes slideInRight {
-        from {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-
-    .notification-content {
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .notification-icon {
-        font-size: 24px;
-        font-weight: bold;
-    }
-
-    .notification-message {
-        flex: 1;
-    }
-
-    .notification-close {
-        background: none;
-        border: none;
-        font-size: 20px;
-        cursor: pointer;
-        color: inherit;
-        opacity: 0.7;
-    }
-
-    .notification-close:hover {
-        opacity: 1;
-    }
-</style>
-{% endblock %}
-
 <script>
-    function getCSRFToken() {
-        const name = 'csrftoken';
-        let cookieValue = null;
-        if (document.cookie && document.cookie !== '') {
-            const cookies = document.cookie.split(';');
-            for (let i = 0; i < cookies.length; i++) {
-                const cookie = cookies[i].trim();
-                if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                    break;
-                }
-            }
-        }
-        return cookieValue;
-    }
-
-    function showNotification(message, type = 'success') {
-        const oldNotifications = document.querySelectorAll('.custom-notification');
-        oldNotifications.forEach(notif => notif.remove());
-
-        const notification = document.createElement('div');
-        notification.className = `custom-notification ${type}`;
-        notification.innerHTML = `
-        <div class="notification-content">
-            <div class="notification-icon">
-                ${type === 'success' ? '✓' : type === 'error' ? '✗' : '⚠'}
-            </div>
-            <div class="notification-message">${message}</div>
-            <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
-        </div>
-    `;
-
-        document.body.appendChild(notification);
-
-        setTimeout(() => {
-            if (notification.parentElement) {
-                notification.remove();
-            }
-        }, 4000);
-    }
-
-    const searchInput = document.getElementById('searchInput');
-
-    if (searchInput) {
-        searchInput.addEventListener('input', function () {
-            const searchTerm = this.value.toLowerCase().trim();
-            const rows = document.querySelectorAll('tbody tr.class-row'); 
-            let visibleCount = 0;
-
-            rows.forEach(row => {
-                const className = row.querySelector('.class-name').textContent.toLowerCase();
-                const classDescription = row.querySelector('.class-description').textContent.toLowerCase();
-                const teacherName = row.querySelector('.teacher-name').textContent.toLowerCase();
-                const academicYear = row.querySelector('.academic-year').textContent.toLowerCase();
-
-                const matches = className.includes(searchTerm) ||
-                    classDescription.includes(searchTerm) ||
-                    teacherName.includes(searchTerm) ||
-                    academicYear.includes(searchTerm);
-
-                if (matches || searchTerm === '') {
-                    row.style.display = '';
-                    visibleCount++;
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-
-            const tbody = document.getElementById('classTableBody');
-            let noResultsRow = tbody.querySelector('.no-results-message');
-
-            if (visibleCount === 0 && searchTerm !== '') {
-                if (!noResultsRow) {
-                    noResultsRow = document.createElement('tr');
-                    noResultsRow.className = 'no-results-message';
-                    noResultsRow.innerHTML = `
-                    <td colspan="6" class="text-center py-4">
-                        <div class="text-muted">
-                            <i class="bi bi-search display-4 d-block mb-2"></i>
-                            Tidak ada kelas yang cocok dengan pencarian "${searchTerm}"
-                        </div>
-                    </td>
-                `;
-                    tbody.appendChild(noResultsRow);
-                }
-            } else if (noResultsRow) {
-                noResultsRow.remove();
-            }
-        });
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
         const searchInput = document.getElementById('searchInput');
+        let currentClassId = null;
+
+        let createClassModalInstance = null;
+        let editClassModalInstance = null;
+        let deleteClassModalInstance = null;
+
+        setTimeout(() => {
+            const createModalElement = document.getElementById('createClassModal');
+            const editModalElement = document.getElementById('editClassModal');
+            const deleteModalElement = document.getElementById('deleteClassModal');
+            
+            if (createModalElement) {
+                createClassModalInstance = new bootstrap.Modal(createModalElement);
+            }
+            if (editModalElement) {
+                editClassModalInstance = new bootstrap.Modal(editModalElement);
+            }
+            if (deleteModalElement) {
+                deleteClassModalInstance = new bootstrap.Modal(deleteModalElement);
+            }
+        }, 100);
+
+        function showNotification(message, type = 'success') {
+            const oldNotifications = document.querySelectorAll('.custom-notification');
+            oldNotifications.forEach(notif => notif.remove());
+
+            const notification = document.createElement('div');
+            notification.className = `custom-notification ${type}`;
+
+            let icon = '✓';
+            if (type === 'error') icon = '✗';
+            if (type === 'warning') icon = '⚠';
+
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <div class="notification-icon">${icon}</div>
+                    <div class="notification-message">${message}</div>
+                    <button class="notification-close">&times;</button>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            notification.style.transform = 'translateX(100%)';
+            notification.style.opacity = '0';
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+                notification.style.opacity = '1';
+            }, 10);
+
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', function () {
+                closeNotification(notification);
+            });
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    closeNotification(notification);
+                }
+            }, 4000);
+
+            return notification;
+        }
+
+        function closeNotification(notification) {
+            notification.style.transform = 'translateX(100%)';
+            notification.style.opacity = '0';
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 300);
+        }
 
         if (searchInput) {
             searchInput.addEventListener('input', function () {
@@ -682,11 +446,9 @@
                         noResultsRow = document.createElement('tr');
                         noResultsRow.className = 'no-results-message';
                         noResultsRow.innerHTML = `
-                            <td colspan="6" class="text-center py-4">
-                                <div class="text-muted">
-                                    <i class="bi bi-search display-4 d-block mb-2"></i>
-                                    Tidak ada kelas yang cocok dengan pencarian "${searchTerm}"
-                                </div>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <i class="mdi mdi-magnify mdi-48px d-block mb-2"></i>
+                                Tidak ada kelas yang cocok dengan pencarian "${searchTerm}"
                             </td>
                         `;
                         tbody.appendChild(noResultsRow);
@@ -751,13 +513,11 @@
                     if (result.success) {
                         showNotification(result.message || 'Kelas berhasil dibuat!', 'success');
 
-                        const modalEl = document.getElementById('createClassModal');
-                        const modal = bootstrap.Modal.getInstance(modalEl);
-                        if (modal) {
-                            modal.hide();
+                        if (createClassModalInstance) {
+                            createClassModalInstance.hide();
                         }
-
                         createClassForm.reset();
+
                         setTimeout(() => {
                             window.location.href = '/class/';
                         }, 1500);
@@ -776,9 +536,12 @@
             });
         }
 
-        document.querySelectorAll('.custom-edit-btn').forEach(btn => {
-            btn.addEventListener('click', async function () {
-                const classId = this.getAttribute('data-class-id');
+        const editClassModal = document.getElementById('editClassModal');
+        if (editClassModal) {
+            editClassModal.addEventListener('show.bs.modal', async function (event) {
+                const button = event.relatedTarget;
+                const classId = button.getAttribute('data-class-id');
+                currentClassId = classId;
 
                 try {
                     const response = await fetch(`/class/detail/?id=${classId}`);
@@ -798,24 +561,32 @@
                         } else {
                             document.getElementById('editStatusInactive').checked = true;
                         }
-
-                        const modal = new bootstrap.Modal(document.getElementById('editClassModal'));
-                        modal.show();
                     } else {
-                        showNotification('Gagal memuat data class', 'error');
+                        showNotification('Gagal memuat data kelas', 'error');
+                        if (editClassModalInstance) {
+                            editClassModalInstance.hide();
+                        }
                     }
                 } catch (error) {
                     console.error('Error:', error);
-                    showNotification('Gagal memuat data class', 'error');
+                    showNotification('Gagal memuat data kelas', 'error');
+                    if (editClassModalInstance) {
+                        editClassModalInstance.hide();
+                    }
                 }
             });
-        });
+        }
 
         const editClassForm = document.getElementById('editClassForm');
         if (editClassForm) {
             editClassForm.addEventListener('submit', async function (e) {
                 e.preventDefault();
                 e.stopPropagation();
+
+                const updateBtn = document.getElementById('updateClassBtn');
+                const originalText = updateBtn.innerHTML;
+                updateBtn.disabled = true;
+                updateBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
 
                 const classId = document.getElementById('editClassId').value;
                 const status = document.querySelector('input[name="status"]:checked').value;
@@ -843,37 +614,46 @@
                     const result = await response.json();
 
                     if (result.success) {
-                        showNotification(result.message, 'success');
-                        const modal = bootstrap.Modal.getInstance(document.getElementById('editClassModal'));
-                        modal.hide();
+                        showNotification(result.message || 'Data kelas berhasil diperbarui!', 'success');
+                        if (editClassModalInstance) {
+                            editClassModalInstance.hide();
+                        }
                         setTimeout(() => location.reload(), 1500);
                     } else {
-                        showNotification('Gagal: ' + result.message, 'error');
+                        showNotification('Gagal: ' + (result.message || 'Unknown error'), 'error');
+                        updateBtn.disabled = false;
+                        updateBtn.innerHTML = originalText;
                     }
                 } catch (error) {
                     console.error('Error:', error);
-                    showNotification('Terjadi kesalahan', 'error');
+                    showNotification('Terjadi kesalahan: ' + error.message, 'error');
+                    updateBtn.disabled = false;
+                    updateBtn.innerHTML = originalText;
                 }
             });
         }
 
-        document.querySelectorAll('.custom-delete-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const classId = this.getAttribute('data-class-id');
-                const className = this.getAttribute('data-class-name');
+        const deleteClassModal = document.getElementById('deleteClassModal');
+        if (deleteClassModal) {
+            deleteClassModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const classId = button.getAttribute('data-class-id');
+                const className = button.getAttribute('data-class-name');
 
                 document.getElementById('deleteClassId').value = classId;
                 document.getElementById('deleteClassName').textContent = className;
-
-                const modal = new bootstrap.Modal(document.getElementById('deleteClassModal'));
-                modal.show();
             });
-        });
+        }
 
         const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
         if (confirmDeleteBtn) {
             confirmDeleteBtn.addEventListener('click', async function () {
                 const classId = document.getElementById('deleteClassId').value;
+                const deleteBtn = this;
+                const originalText = deleteBtn.innerHTML;
+                
+                deleteBtn.disabled = true;
+                deleteBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menghapus...';
 
                 try {
                     const response = await fetch('/class/delete/', {
@@ -888,19 +668,169 @@
                     const result = await response.json();
 
                     if (result.success) {
-                        showNotification(result.message, 'success');
-                        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteClassModal'));
-                        modal.hide();
+                        showNotification(result.message || 'Kelas berhasil dihapus!', 'success');
+                        if (deleteClassModalInstance) {
+                            deleteClassModalInstance.hide();
+                        }
                         setTimeout(() => location.reload(), 1500);
                     } else {
-                        showNotification('Gagal: ' + result.message, 'error');
+                        showNotification('Gagal: ' + (result.message || 'Unknown error'), 'error');
+                        deleteBtn.disabled = false;
+                        deleteBtn.innerHTML = originalText;
                     }
                 } catch (error) {
                     console.error('Error:', error);
-                    showNotification('Terjadi kesalahan', 'error');
+                    showNotification('Terjadi kesalahan: ' + error.message, 'error');
+                    deleteBtn.disabled = false;
+                    deleteBtn.innerHTML = originalText;
                 }
             });
         }
+
+        function getCSRFToken() {
+            const name = 'csrftoken';
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        document.querySelectorAll('.btn-close, .btn-secondary[data-bs-dismiss="modal"]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const modal = this.closest('.modal');
+                if (modal) {
+                    if (modal.id === 'createClassModal' && createClassModalInstance) {
+                        createClassModalInstance.hide();
+                    } else if (modal.id === 'editClassModal' && editClassModalInstance) {
+                        editClassModalInstance.hide();
+                    } else if (modal.id === 'deleteClassModal' && deleteClassModalInstance) {
+                        deleteClassModalInstance.hide();
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', function() {
+                const form = this.querySelector('form');
+                if (form) {
+                    form.reset();
+                }
+                
+                const buttons = this.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.disabled = false;
+                    if (btn.id === 'updateClassBtn') {
+                        btn.innerHTML = 'Simpan Perubahan';
+                    } else if (btn.id === 'confirmDeleteBtn') {
+                        btn.innerHTML = '<i class="mdi mdi-delete me-2"></i>Ya, Hapus Kelas';
+                    }
+                });
+            });
+        });
     });
 </script>
+
+<style>
+    .custom-notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 300px;
+        max-width: 400px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease-out;
+        overflow: hidden;
+    }
+
+    .custom-notification.success {
+        background: #d1fae5;
+        border: 1px solid #10b981;
+        color: #065f46;
+    }
+
+    .custom-notification.error {
+        background: #fee2e2;
+        border: 1px solid #ef4444;
+        color: #7f1d1d;
+    }
+
+    .custom-notification.warning {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+    }
+
+    .notification-content {
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .notification-icon {
+        font-size: 20px;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    .notification-message {
+        flex: 1;
+        font-weight: 500;
+    }
+
+    .notification-close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+        flex-shrink: 0;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .notification-close:hover {
+        opacity: 1;
+    }
+
+    .btn-close {
+        background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23666'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+        border: none;
+        border-radius: 50%;
+        opacity: 0.7;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        transition: all 0.3s ease;
+    }
+
+    .btn-close:hover {
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.1);
+        transform: scale(1.1);
+    }
+
+    .btn-close:focus {
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        outline: none;
+    }
+</style>
+
 {% endblock %}
