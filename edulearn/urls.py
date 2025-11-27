@@ -24,6 +24,14 @@ from core import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.index, name='index'),
+    path('home/', views.index, name='home'),
+    path('about/', views.about, name='about'),
+    path('course/', views.course, name='course'),
+    path('instructor', views.instructor, name='instructor'),
+    path('instructor-details', views.instructor_detail, name='instructor_detail'),
+    path('blog/', views.blog, name='blog'),
+    path('blog-single/', views.blog_single, name='blog_single'),
+    path('contact/', views.contact, name='contact'),
 
     path('login/', views.login, name='login'),
     path('logout/', views.logout, name='logout'),

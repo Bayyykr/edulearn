@@ -17,6 +17,20 @@ import json
 
 def index(request):
     return render(request, 'index.html')
+def about(request):
+    return render(request, 'about.html')
+def course(request):
+    return render(request, 'course.html')
+def instructor(request):
+    return render(request, 'instructor.html')
+def instructor_detail(request):
+    return render(request, 'instructor-details.html')
+def blog(request):
+    return render(request, 'blog.html')
+def blog_single(request):
+    return render(request, 'blog-single.html')
+def contact(request):
+    return render(request, 'contact.html')
 
 def login(request):
     if request.user.is_authenticated:

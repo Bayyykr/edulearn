@@ -1,317 +1,774 @@
-<!DOCTYPE html>
-<html lang="en">
 {% load static %}
 
+{% url 'home' as home_url %}
+{% url 'about' as about_url %}
+{% url 'course' as course_url %}
+{% url 'instructor' as instructor_url %}
+{% url 'blog' as blog_url %}
+{% url 'contact' as contact_url %}
+{% url 'login' as login_url %}
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
+    <title>EduLearn</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 
-  <title>EduLearn</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/animate.css' %}">
 
-  <!-- Bootstrap -->
-  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/magnific-popup.css' %}">
 
-  <!-- Additional CSS Files -->
-  <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
-  <link rel="stylesheet" href="{% static 'assets/css/templatemo-digimedia-v1.css' %}">
-  <link rel="stylesheet" href="{% static 'assets/css/animated.css' %}">
-  <link rel="stylesheet" href="{% static 'assets/css/owl.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/jquery.timepicker.css' %}">
 
+
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend_assets/css/style.css' %}">
 </head>
 
 <body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href=""><span>Edu</span>Learn</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Menu
+            </button>
 
-  <!-- ***** Preloader Start ***** -->
-  <div id="js-preloader" class="js-preloader">
-    <div class="preloader-inner">
-      <span class="dot"></span>
-      <div class="dots">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
-  </div>
-  <!-- ***** Preloader End ***** -->
-
-
-  <header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <nav class="main-nav">
-            <!-- ***** Logo Start ***** -->
-            <a href="index.html" class="logo">
-              <img src="assets/images/logo-v1.png" alt="">
-            </a>
-            <!-- ***** Logo End ***** -->
-            <!-- ***** Menu Start ***** -->
-            <ul class="nav">
-              <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
-              <li class="scroll-to-section"><a href="#about">About</a></li>
-              <li class="scroll-to-section"><a href="#demos">Blog</a></li>
-              <li class="scroll-to-section"><a href="#contact">Contact</a></li>
-              <li class="scroll-to-section">
-                <div class="border-first-button"><a href="{% url 'login' %}">Login</a></div>
-              </li>
-            </ul>
-            <a class='menu-trigger'>
-              <span>Menu</span>
-            </a>
-            <!-- ***** Menu End ***** -->
-          </nav>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="intro-banner">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <img src="{% static 'assets/images/logo-v1.png' %}" alt="">
-          <h1>Hallo Teman Sinauku</h1>
-          <h4>Silahkan Login Sesuai Kategori Anda!</h4>
-          <div class="first-button scroll-to-section">
-            <a href="#demos">Login here</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="about" class="about section">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="row">
-            <div class="col-lg-6">
-              <div class="about-left-image  wow fadeInLeft" data-wow-duration="1s" data-wow-delay="0.5s">
-                <img src="assets/images/about-dec.png" alt="">
-              </div>
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active"><a href="{{ home_url }}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="{{ about_url }}" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="{{ course_url }}" class="nav-link">Course</a></li>
+                    <li class="nav-item"><a href="{{ instructor_url }}" class="nav-link">Instructor</a></li>
+                    <li class="nav-item"><a href="{{ blog_url }}" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="{{ contact_url }}" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><a href="{{ login_url }}" class="nav-link">Login</a></li>
+                </ul>
             </div>
-            <div class="col-lg-6 align-self-center  wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
-              <div class="about-right-content">
-                <div class="section-heading">
-                  <h6>About Us</h6>
-                  <h4>Who is DigiMedia <em>Agency</em></h4>
-                  <div class="line-dec"></div>
+        </div>
+    </nav>
+    <!-- END nav -->
+
+    <div class="hero-wrap js-fullheight" style="background-image: url('{% static 'frontend_assets/images/bg_1.jpg' %}');"
+>
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text js-fullheight align-items-center" data-scrollax-parent="true">
+                <div class="col-md-7 ftco-animate">
+                    <span class="subheading">Welcome to StudyLab</span>
+                    <h1 class="mb-4">We Are Online Platform For Make Learn</h1>
+                    <p class="caps">Far far away, behind the word mountains, far from the countries Vokalia and
+                        Consonantia</p>
+                    <p class="mb-0"><a href="#" class="btn btn-primary">Our Course</a> <a href="#"
+                            class="btn btn-white">Learn More</a></p>
                 </div>
-                <p>We hope this DigiMedia template is useful for your work. You can use this template for any purpose.
-                  You may <a rel="nofollow" href="http://paypal.me/templatemo" target="_blank">contribute a little
-                    amount</a> via PayPal to <a href="https://templatemo.com/contact" target="_blank">support
-                    TemplateMo</a> in creating new templates regularly.</p>
-                <div class="row">
-                  <div class="col-lg-4 col-sm-4">
-                    <div class="skill-item first-skill-item wow fadeIn" data-wow-duration="1s" data-wow-delay="0s">
-                      <div class="progress" data-percentage="90">
-                        <span class="progress-left">
-                          <span class="progress-bar"></span>
-                        </span>
-                        <span class="progress-right">
-                          <span class="progress-bar"></span>
-                        </span>
-                        <div class="progress-value">
-                          <div>
-                            90%<br>
-                            <span>Coding</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-lg-4 col-sm-4">
-                    <div class="skill-item second-skill-item wow fadeIn" data-wow-duration="1s" data-wow-delay="0s">
-                      <div class="progress" data-percentage="80">
-                        <span class="progress-left">
-                          <span class="progress-bar"></span>
-                        </span>
-                        <span class="progress-right">
-                          <span class="progress-bar"></span>
-                        </span>
-                        <div class="progress-value">
-                          <div>
-                            80%<br>
-                            <span>Photoshop</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-lg-4 col-sm-4">
-                    <div class="skill-item third-skill-item wow fadeIn" data-wow-duration="1s" data-wow-delay="0s">
-                      <div class="progress" data-percentage="80">
-                        <span class="progress-left">
-                          <span class="progress-bar"></span>
-                        </span>
-                        <span class="progress-right">
-                          <span class="progress-bar"></span>
-                        </span>
-                        <div class="progress-value">
-                          <div>
-                            80%<br>
-                            <span>Animation</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
 
-
-  <div class="demos" id="demos">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4">
-          <div class="demo-item">
-            <a href="#">
-              <img src="{% static 'assets/images/demo-1.jpg' %}" alt="">
-            </a>
-            <h4>Login Admin</h4>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="demo-item">
-            <a href="#">
-              <img src="{% static 'assets/images/demo-1.jpg' %}" alt="">
-            </a>
-            <h4>Login Guru</h4>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="demo-item">
-            <a href="#">
-              <img src="{% static 'assets/images/demo-1.jpg' %}" alt="">
-            </a>
-            <h4>Login Siswa</h4>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="contact" class="contact-us section">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-6 offset-lg-3">
-          <div class="section-heading wow fadeIn" data-wow-duration="1s" data-wow-delay="0.5s">
-            <h6>Contact Us</h6>
-            <h4>Get In Touch With Us <em>Now</em></h4>
-            <div class="line-dec"></div>
-          </div>
-        </div>
-        <div class="col-lg-12 wow fadeInUp" data-wow-duration="0.5s" data-wow-delay="0.25s">
-          <form id="contact" action="" method="post">
+    <section class="ftco-section ftco-no-pb ftco-no-pt">
+        <div class="container">
             <div class="row">
-              <div class="col-lg-12">
-                <div class="contact-dec">
-                  <img src="assets/images/contact-dec.png" alt="">
+                <div class="col-md-7"></div>
+                <div class="col-md-5 order-md-last">
+                    <div class="login-wrap p-4 p-md-5">
+                        <h3 class="mb-4">Register Now</h3>
+                        <form action="#" class="signup-form">
+                            <div class="form-group">
+                                <label class="label" for="name">Full Name</label>
+                                <input type="text" class="form-control" placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label class="label" for="email">Email Address</label>
+                                <input type="text" class="form-control" placeholder="johndoe@gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="label" for="password">Password</label>
+                                <input id="password-field" type="password" class="form-control" placeholder="Password">
+                            </div>
+                            <div class="form-group">
+                                <label class="label" for="password">Confirm Password</label>
+                                <input id="password-field" type="password" class="form-control"
+                                    placeholder="Confirm Password">
+                            </div>
+                            <div class="form-group d-flex justify-content-end mt-4">
+                                <button type="submit" class="btn btn-primary submit"><span
+                                        class="fa fa-paper-plane"></span></button>
+                            </div>
+                        </form>
+                        <p class="text-center">Already have an account? <a href="{{ login_url }}">Sign In</a></p>
+                    </div>
                 </div>
-              </div>
-              <div class="col-lg-5">
-                <div id="map">
-                  <iframe
-                    src="https://maps.google.com/maps?q=Av.+L%C3%BAcio+Costa,+Rio+de+Janeiro+-+RJ,+Brazil&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                    width="100%" height="636px" frameborder="0" style="border:0" allowfullscreen></iframe>
-                </div>
-              </div>
-              <div class="col-lg-7">
-                <div class="fill-form">
-                  <div class="row">
-                    <div class="col-lg-4">
-                      <div class="info-post">
-                        <div class="icon">
-                          <img src="assets/images/phone-icon.png" alt="">
-                          <a href="#">010-020-0340</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-lg-4">
-                      <div class="info-post">
-                        <div class="icon">
-                          <img src="assets/images/email-icon.png" alt="">
-                          <a href="#">our@email.com</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-lg-4">
-                      <div class="info-post">
-                        <div class="icon">
-                          <img src="assets/images/location-icon.png" alt="">
-                          <a href="#">123 Rio de Janeiro</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-lg-6">
-                      <fieldset>
-                        <input type="name" name="name" id="name" placeholder="Name" autocomplete="on" required>
-                      </fieldset>
-                      <fieldset>
-                        <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" placeholder="Your Email"
-                          required="">
-                      </fieldset>
-                      <fieldset>
-                        <input type="subject" name="subject" id="subject" placeholder="Subject" autocomplete="on">
-                      </fieldset>
-                    </div>
-                    <div class="col-lg-6">
-                      <fieldset>
-                        <textarea name="message" type="text" class="form-control" id="message" placeholder="Message"
-                          required=""></textarea>
-                      </fieldset>
-                    </div>
-                    <div class="col-lg-12">
-                      <fieldset>
-                        <button type="submit" id="form-submit" class="main-button ">Send Message Now</button>
-                      </fieldset>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </form>
         </div>
-      </div>
-    </div>
-  </div>
+    </section>
 
-
-  <footer>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <p>Copyright © 2022 DigiMedia Co., Ltd. All Rights Reserved.
-            <br>Design: <a href="https://templatemo.com">TemplateMo</a>
-          </p>
+    <section class="ftco-section">
+        <div class="container">
+            <div class="row justify-content-center pb-4">
+                <div class="col-md-12 heading-section text-center ftco-animate">
+                    <span class="subheading">Start Learning Today</span>
+                    <h2 class="mb-4">Browse Online Course Category</h2>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-3 col-lg-2">
+                    <a href="#" class="course-category img d-flex align-items-center justify-content-center"
+                        style="background-image: url('{% static 'frontend_assets/images/work-1.jpg' %}');">
+                        <div class="text w-100 text-center">
+                            <h3>IT &amp; Software</h3>
+                            <span>100 course</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <a href="#" class="course-category img d-flex align-items-center justify-content-center"
+                        style="background-image: url('{% static 'frontend_assets/images/work-9.jpg' %}');">
+                        <div class="text w-100 text-center">
+                            <h3>Music</h3>
+                            <span>100 course</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <a href="#" class="course-category img d-flex align-items-center justify-content-center"
+                        style="background-image: url('{% static 'frontend_assets/images/work-3.jpg' %}');">
+                        <div class="text w-100 text-center">
+                            <h3>Photography</h3>
+                            <span>100 course</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <a href="#" class="course-category img d-flex align-items-center justify-content-center"
+                        style="background-image: url('{% static 'frontend_assets/images/work-5.jpg' %}');">
+                        <div class="text w-100 text-center">
+                            <h3>Marketing</h3>
+                            <span>100 course</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <a href="#" class="course-category img d-flex align-items-center justify-content-center"
+                        style="background-image: url('{% static 'frontend_assets/images/work-8.jpg' %}');">
+                        <div class="text w-100 text-center">
+                            <h3>Health</h3>
+                            <span>100 course</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <a href="#" class="course-category img d-flex align-items-center justify-content-center"
+                        style="background-image: url('{% static 'frontend_assets/images/work-6.jpg' %}');">
+                        <span class="text w-100 text-center">
+                            <h3>Audio Video</h3>
+                            <span>100 course</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="col-md-12 text-center mt-5">
+                    <a href="#" class="btn btn-secondary">See All Courses</a>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </footer>
+    </section>
 
-  <!-- Scripts -->
-  <script src="{% static 'assets/vendor/jquery/jquery.min.js' %}"></script>
-  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-  <script src="{% static 'assets/js/owl-carousel.js' %}"></script>
-  <script src="{% static 'assets/js/animation.js' %}"></script>
-  <script src="{% static 'assets/js/imagesloaded.js' %}"></script>
-  <script src="{% static 'assets/js/custom.js' %}"></script>
+    <section class="ftco-section bg-light">
+        <div class="container">
+            <div class="row justify-content-center pb-4">
+                <div class="col-md-12 heading-section text-center ftco-animate">
+                    <span class="subheading">Start Learning Today</span>
+                    <h2 class="mb-4">Pick Your Course</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 ftco-animate">
+                    <div class="project-wrap">
+                        <a href="#" class="img"
+                            style="background-image: url('{% static 'frontend_assets/images/work-1.jpg' %}');">
+                            <span class="price">Software</span>
+                        </a>
+                        <div class="text p-4">
+                            <h3><a href="#">Design for the web with adobe photoshop</a></h3>
+                            <p class="advisor">Advisor <span>Tony Garret</span></p>
+                            <ul class="d-flex justify-content-between">
+                                <li><span class="flaticon-shower"></span>2300</li>
+                                <li class="price">$199</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 ftco-animate">
+                    <div class="project-wrap">
+                        <a href="#" class="img"
+                            style="background-image: url('{% static 'frontend_assets/images/work-2.jpg' %}');">
+                            <span class="price">Software</span>
+                        </a>
+                        <div class="text p-4">
+                            <h3><a href="#">Design for the web with adobe photoshop</a></h3>
+                            <p class="advisor">Advisor <span>Tony Garret</span></p>
+                            <ul class="d-flex justify-content-between">
+                                <li><span class="flaticon-shower"></span>2300</li>
+                                <li class="price">$199</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 ftco-animate">
+                    <div class="project-wrap">
+                        <a href="#" class="img"
+                            style="background-image: url('{% static 'frontend_assets/images/work-3.jpg' %}');">
+                            <span class="price">Software</span>
+                        </a>
+                        <div class="text p-4">
+                            <h3><a href="#">Design for the web with adobe photoshop</a></h3>
+                            <p class="advisor">Advisor <span>Tony Garret</span></p>
+                            <ul class="d-flex justify-content-between">
+                                <li><span class="flaticon-shower"></span>2300</li>
+                                <li class="price">$199</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 ftco-animate">
+                    <div class="project-wrap">
+                        <a href="#" class="img"
+                            style="background-image: url('{% static 'frontend_assets/images/work-4.jpg' %}');">
+                            <span class="price">Software</span>
+                        </a>
+                        <div class="text p-4">
+                            <h3><a href="#">Design for the web with adobe photoshop</a></h3>
+                            <p class="advisor">Advisor <span>Tony Garret</span></p>
+                            <ul class="d-flex justify-content-between">
+                                <li><span class="flaticon-shower"></span>2300</li>
+                                <li class="price">$199</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 ftco-animate">
+                    <div class="project-wrap">
+                        <a href="#" class="img"
+                            style="background-image: url('{% static 'frontend_assets/images/work-5.jpg' %}');"style="background-image: url(static/frontend_assets/images/work-5.jpg);">
+                            <span class="price">Software</span>
+                        </a>
+                        <div class="text p-4">
+                            <h3><a href="#">Design for the web with adobe photoshop</a></h3>
+                            <p class="advisor">Advisor <span>Tony Garret</span></p>
+                            <ul class="d-flex justify-content-between">
+                                <li><span class="flaticon-shower"></span>2300</li>
+                                <li class="price">$199</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 ftco-animate">
+                    <div class="project-wrap">
+                        <a href="#" class="img"
+                            style="background-image: url('{% static 'frontend_assets/images/work-6.jpg' %}');">
+                            <span class="price">Software</span>
+                        </a>
+                        <div class="text p-4">
+                            <h3><a href="#">Design for the web with adobe photoshop</a></h3>
+                            <p class="advisor">Advisor <span>Tony Garret</span></p>
+                            <ul class="d-flex justify-content-between">
+                                <li><span class="flaticon-shower"></span>2300</li>
+                                <li class="price">$199</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section ftco-counter img" id="section-counter"
+        style="background-image: url('{% static 'frontend_assets/images/bg_4.jpg' %}');">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+                    <div class="block-18 d-flex align-items-center">
+                        <div class="icon"><span class="flaticon-online"></span></div>
+                        <div class="text">
+                            <strong class="number" data-number="400">0</strong>
+                            <span>Online Courses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+                    <div class="block-18 d-flex align-items-center">
+                        <div class="icon"><span class="flaticon-graduated"></span></div>
+                        <div class="text">
+                            <strong class="number" data-number="4500">0</strong>
+                            <span>Students Enrolled</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+                    <div class="block-18 d-flex align-items-center">
+                        <div class="icon"><span class="flaticon-instructor"></span></div>
+                        <div class="text">
+                            <strong class="number" data-number="1200">0</strong>
+                            <span>Experts Instructors</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+                    <div class="block-18 d-flex align-items-center">
+                        <div class="icon"><span class="flaticon-tools"></span></div>
+                        <div class="text">
+                            <strong class="number" data-number="300">0</strong>
+                            <span>Hours Content</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section ftco-about img">
+        <div class="container">
+            <div class="row d-flex">
+                <div class="col-md-12 about-intro">
+                    <div class="row">
+                        <div class="col-md-6 d-flex">
+                            <div class="d-flex about-wrap">
+                                <div class="img d-flex align-items-center justify-content-center"
+                                    style="background-image: url('{% static 'frontend_assets/images/about-1.jpg' %}');">
+                                </div>
+                                <div class="img-2 d-flex align-items-center justify-content-center"
+                                    style="background-image: url('{% static 'frontend_assets/images/about.jpg' %}');">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 pl-md-5 py-5">
+                            <div class="row justify-content-start pb-3">
+                                <div class="col-md-12 heading-section ftco-animate">
+                                    <span class="subheading">Enhanced Your Skills</span>
+                                    <h2 class="mb-4">Learn Anything You Want Today</h2>
+                                    <p>Far far away, behind the word mountains, far from the countries Vokalia and
+                                        Consonantia, there live the blind texts. Separated they live in Bookmarksgrove
+                                        right at the coast of the Semantics, a large language ocean. A small river named
+                                        Duden flows by their place and supplies it with the necessary regelialia.</p>
+                                    <p><a href="#" class="btn btn-primary">Get in touch with us</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="ftco-section testimony-section bg-light">
+        <div class="overlay" style="background-image: url('{% static 'frontend_assets/images/bg_2.jpg' %}');"></div>
+        <div class="container">
+            <div class="row pb-4">
+                <div class="col-md-7 heading-section ftco-animate">
+                    <span class="subheading">Testimonial</span>
+                    <h2 class="mb-4">What Are Students Says</h2>
+                </div>
+            </div>
+        </div>
+        <div class="container container-2">
+            <div class="row ftco-animate">
+                <div class="col-md-12">
+                    <div class="carousel-testimony owl-carousel">
+                        <div class="item">
+                            <div class="testimony-wrap py-4">
+                                <div class="text">
+                                    <p class="star">
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                    </p>
+                                    <p class="mb-4">Far far away, behind the word mountains, far from the countries
+                                        Vokalia and Consonantia, there live the blind texts.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-img"
+                                            style="background-image: url('{% static 'frontend_assets/images/person_1.jpg' %}');">
+                                        </div>
+                                        <div class="pl-3">
+                                            <p class="name">Roger Scott</p>
+                                            <span class="position">Marketing Manager</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="testimony-wrap py-4">
+                                <div class="text">
+                                    <p class="star">
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                    </p>
+                                    <p class="mb-4">Far far away, behind the word mountains, far from the countries
+                                        Vokalia and Consonantia, there live the blind texts.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-img"
+                                            style="background-image: url('{% static 'frontend_assets/images/person_2.jpg' %}');">
+                                        </div>
+                                        <div class="pl-3">
+                                            <p class="name">Roger Scott</p>
+                                            <span class="position">Marketing Manager</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="testimony-wrap py-4">
+                                <div class="text">
+                                    <p class="star">
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                    </p>
+                                    <p class="mb-4">Far far away, behind the word mountains, far from the countries
+                                        Vokalia and Consonantia, there live the blind texts.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-img"
+                                            style="background-image: url('{% static 'frontend_assets/images/person_1.jpg' %}');">
+                                        </div>
+                                        <div class="pl-3">
+                                            <p class="name">Roger Scott</p>
+                                            <span class="position">Marketing Manager</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="testimony-wrap py-4">
+                                <div class="text">
+                                    <p class="star">
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                    </p>
+                                    <p class="mb-4">Far far away, behind the word mountains, far from the countries
+                                        Vokalia and Consonantia, there live the blind texts.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-img"
+                                            style="background-image: url('{% static 'frontend_assets/images/person_1.jpg' %}');">
+                                        </div>
+                                        <div class="pl-3">
+                                            <p class="name">Roger Scott</p>
+                                            <span class="position">Marketing Manager</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="testimony-wrap py-4">
+                                <div class="text">
+                                    <p class="star">
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                        <span class="fa fa-star"></span>
+                                    </p>
+                                    <p class="mb-4">Far far away, behind the word mountains, far from the countries
+                                        Vokalia and Consonantia, there live the blind texts.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-img"
+                                            style="background-image: url('{% static 'frontend_assets/images/person_2.jpg' %}');">
+                                        </div>
+                                        <div class="pl-3">
+                                            <p class="name">Roger Scott</p>
+                                            <span class="position">Marketing Manager</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-intro ftco-section ftco-no-pb">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-12 text-center">
+                    <div class="img" style="background-image: url('{% static 'frontend_assets/images/bg_4.jpg' %}');">
+                        <div class="overlay"></div>
+                        <h2>We Are StudyLab An Online Learning Center</h2>
+                        <p>We can manage your dream building A small river named Duden flows by their place</p>
+                        <p class="mb-0"><a href="#" class="btn btn-primary px-4 py-3">Enroll Now</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section services-section">
+        <div class="container">
+            <div class="row d-flex">
+                <div class="col-md-6 heading-section pr-md-5 ftco-animate d-flex align-items-center">
+                    <div class="w-100 mb-4 mb-md-0">
+                        <span class="subheading">Welcome to StudyLab</span>
+                        <h2 class="mb-4">We Are StudyLab An Online Learning Center</h2>
+                        <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.
+                            It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+                            there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the
+                            Semantics, a large language ocean.</p>
+                        <div class="d-flex video-image align-items-center mt-md-4">
+                            <a href="#" class="video img d-flex align-items-center justify-content-center"
+                                style="background-image: url('{% static 'frontend_assets/images/about.jpg' %}');">
+                                <span class="fa fa-play-circle"></span>
+                            </a>
+                            <h4 class="ml-4">Learn anything from StudyLab, Watch video</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+                            <div class="services">
+                                <div class="icon d-flex align-items-center justify-content-center"><span
+                                        class="flaticon-tools"></span></div>
+                                <div class="media-body">
+                                    <h3 class="heading mb-3">Top Quality Content</h3>
+                                    <p>A small river named Duden flows by their place and supplies</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+                            <div class="services">
+                                <div class="icon icon-2 d-flex align-items-center justify-content-center"><span
+                                        class="flaticon-instructor"></span></div>
+                                <div class="media-body">
+                                    <h3 class="heading mb-3">Highly Skilled Instructor</h3>
+                                    <p>A small river named Duden flows by their place and supplies</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+                            <div class="services">
+                                <div class="icon icon-3 d-flex align-items-center justify-content-center"><span
+                                        class="flaticon-quiz"></span></div>
+                                <div class="media-body">
+                                    <h3 class="heading mb-3">World Class &amp; Quiz</h3>
+                                    <p>A small river named Duden flows by their place and supplies</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-6 d-flex align-self-stretch ftco-animate">
+                            <div class="services">
+                                <div class="icon icon-4 d-flex align-items-center justify-content-center"><span
+                                        class="flaticon-browser"></span></div>
+                                <div class="media-body">
+                                    <h3 class="heading mb-3">Get Certified</h3>
+                                    <p>A small river named Duden flows by their place and supplies</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="ftco-section bg-light">
+        <div class="container">
+            <div class="row justify-content-center pb-4">
+                <div class="col-md-12 heading-section text-center ftco-animate">
+                    <span class="subheading">Our Blog</span>
+                    <h2 class="mb-4">Recent Post</h2>
+                </div>
+            </div>
+            <div class="row d-flex">
+                <div class="col-lg-4 ftco-animate">
+                    <div class="blog-entry">
+                        <a href="blog-single.html" class="block-20"
+                            style="background-image: url('{% static 'frontend_assets/images/image_1.jpg' %}');">
+                        </a>
+                        <div class="text d-block">
+                            <div class="meta">
+                                <p>
+                                    <a href="#"><span class="fa fa-calendar mr-2"></span>Sept. 17, 2020</a>
+                                    <a href="#"><span class="fa fa-user mr-2"></span>Admin</a>
+                                    <a href="#" class="meta-chat"><span class="fa fa-comment mr-2"></span> 3</a>
+                                </p>
+                            </div>
+                            <h3 class="heading"><a href="#">I'm not creative, Should I take this course?</a></h3>
+                            <p>Far far away, behind the word mountains, far from the countries Vokalia and
+                                Consonantia...</p>
+                            <p><a href="blog.html" class="btn btn-secondary py-2 px-3">Read more</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 ftco-animate">
+                    <div class="blog-entry">
+                        <a href="blog-single.html" class="block-20"
+                            style="background-image: url('{% static 'frontend_assets/images/image_2.jpg' %}');">
+                        </a>
+                        <div class="text d-block">
+                            <div class="meta">
+                                <p>
+                                    <a href="#"><span class="fa fa-calendar mr-2"></span>Sept. 17, 2020</a>
+                                    <a href="#"><span class="fa fa-user mr-2"></span>Admin</a>
+                                    <a href="#" class="meta-chat"><span class="fa fa-comment mr-2"></span> 3</a>
+                                </p>
+                            </div>
+                            <h3 class="heading"><a href="#">I'm not creative, Should I take this course?</a></h3>
+                            <p>Far far away, behind the word mountains, far from the countries Vokalia and
+                                Consonantia...</p>
+                            <p><a href="blog.html" class="btn btn-secondary py-2 px-3">Read more</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 ftco-animate">
+                    <div class="blog-entry">
+                        <a href="blog-single.html" class="block-20"
+                            style="background-image: url('{% static 'frontend_assets/images/image_3.jpg' %}');">
+                        </a>
+                        <div class="text d-block">
+                            <div class="meta">
+                                <p>
+                                    <a href="#"><span class="fa fa-calendar mr-2"></span>Sept. 17, 2020</a>
+                                    <a href="#"><span class="fa fa-user mr-2"></span>Admin</a>
+                                    <a href="#" class="meta-chat"><span class="fa fa-comment mr-2"></span> 3</a>
+                                </p>
+                            </div>
+                            <h3 class="heading"><a href="#">I'm not creative, Should I take this course?</a></h3>
+                            <p>Far far away, behind the word mountains, far from the countries Vokalia and
+                                Consonantia...</p>
+                            <p><a href="blog.html" class="btn btn-secondary py-2 px-3">Read more</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="ftco-footer ftco-no-pt">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">About</h2>
+                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia,
+                            there live the blind texts.</p>
+                        <ul class="ftco-footer-social list-unstyled float-md-left float-lft">
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+                        <h2 class="ftco-heading-2">Help Desk</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="py-2 d-block">Customer Care</a></li>
+                            <li><a href="#" class="py-2 d-block">Legal Help</a></li>
+                            <li><a href="#" class="py-2 d-block">Services</a></li>
+                            <li><a href="#" class="py-2 d-block">Privacy and Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Refund Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Call Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Recent Courses</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="py-2 d-block">Computer Engineering</a></li>
+                            <li><a href="#" class="py-2 d-block">Web Design</a></li>
+                            <li><a href="#" class="py-2 d-block">Business Studies</a></li>
+                            <li><a href="#" class="py-2 d-block">Civil Engineering</a></li>
+                            <li><a href="#" class="py-2 d-block">Computer Technician</a></li>
+                            <li><a href="#" class="py-2 d-block">Web Developer</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Have a Questions?</h2>
+                        <div class="block-23 mb-3">
+                            <ul>
+                                <li><span class="icon fa fa-map-marker"></span><span class="text">203 Fake St. Mountain
+                                        View, San Francisco, California, USA</span></li>
+                                <li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+2 392 3929
+                                            210</span></a></li>
+                                <li><a href="#"><span class="icon fa fa-paper-plane"></span><span
+                                            class="text">info@yourdomain.com</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+
+                    <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        Copyright &copy;
+                        <script>document.write(new Date().getFullYear());</script> All rights reserved | This template
+                        is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com"
+                            target="_blank">Colorlib</a>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#F96D00" />
+        </svg></div>
+
+
+    <script src="{% static 'frontend_assets/js/jquery.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/jquery-migrate-3.0.1.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/popper.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/jquery.easing.1.3.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/jquery.waypoints.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/jquery.stellar.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/jquery.animateNumber.min.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/bootstrap-datepicker.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/scrollax.min.js' %}"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="{% static 'frontend_assets/js/google-map.js' %}"></script>
+    <script src="{% static 'frontend_assets/js/main.js' %}"></script>
 
 </body>
 
