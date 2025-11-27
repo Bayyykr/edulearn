@@ -55,6 +55,17 @@ admin_users = [
         'is_superuser': False,
         'is_active': True
     }
+    {
+        'username': 'innes',
+        'email': 'innesluthfiani@students.unnes.ac.id',
+        'password': 'feriska30#',
+        'user_type': 'admin',
+        'first_name': 'innes luthfiani',
+        'last_name': 'feriska'
+        'is_staff': True,
+        'is_superuser': False,
+        'is_active': True
+    }
 ]
 
 for user_data in admin_users:
